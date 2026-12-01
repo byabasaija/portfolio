@@ -62,9 +62,7 @@ const config: Config = {
       },
     ],
   },
-  // Set to show a photo in the home hero, for example:
-  // heroImage: { src: "/images/hero.jpg", alt: "Server racks" },
-  heroImage: undefined,
+  heroImage: { src: "/images/hero.jpg", alt: "Portrait of Pascal Byabasaija" },
   navigationLinks: [
     { path: "/", label: "Home" },
     { path: "/about", label: "About" },
