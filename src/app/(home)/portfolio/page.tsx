@@ -8,7 +8,7 @@ const { title } = config;
 
 export const metadata = {
   title: `Work | ${title}`,
-  description: "Projects and systems by Pascal Byabasaija.",
+  description: "AI and ML projects by Pascal Byabasaija.",
 };
 
 export default async function Portfolio() {

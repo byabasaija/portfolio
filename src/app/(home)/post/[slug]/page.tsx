@@ -36,7 +36,7 @@ export async function generateMetadata({
     description,
     openGraph: {
       title,
-      siteName: "Pascal Byabasaija - Software Engineer | OSS | AI",
+      siteName: "Pascal Byabasaija - AI Engineer",
       description,
       type: "article",
       publishedTime,

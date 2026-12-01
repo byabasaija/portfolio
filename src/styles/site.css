@@ -1,5 +1,5 @@
 /* =========================================================
-   Site styles: editorial "issue" look.
+   Site styles: editorial look.
    Heavy, tight uppercase in Creato Display; Chivo Mono for details.
    Motion classes (.in, .ready, .done ...) are set by
    src/components/site/motion.tsx and the small client components.
@@ -69,7 +69,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before { transition: back
 .hero-split .name { background: var(--panel); display: flex; flex-direction: column; justify-content: flex-end; padding: 120px var(--gutter) clamp(36px, 5vw, 72px) clamp(18px, 2vw, 28px); }
 .hero-split .display { font-size: clamp(48px, min(9.5vw, 76vw / var(--len, 8)), 176px); }
 .hero-split .role { font-family: var(--mono); font-weight: 500; font-size: clamp(18px, 1.7vw, 28px); margin: clamp(14px, 1.6vw, 26px) 0 0; text-transform: uppercase; }
-.cover, .barcode { display: none; }   /* phone-only cover details */
+.cover, .barcode { display: none; }   /* phone-only details over the photo */
 
 /* typed name with a blinking caret */
 .type-name { font-weight: 800; letter-spacing: -.035em; font-kerning: normal; }
@@ -411,7 +411,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor labe
   .hero-split .role { color: #fff; font-size: min(4.4vw, 17px); margin-top: 2.4vw; }
   .hero-split .caret { background: #fff; }
 
-  /* magazine cover: nav as the top line, issue line, cover lines, barcode */
+  /* phone hero: nav along the top, project list over the photo */
   .site-header.over { background: transparent; }
   .site-header.over .logo, .site-header.over .menu-btn { display: none; }
   .site-header.over .bar { height: 52px; }
@@ -420,8 +420,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor labe
   .site-header.over .nav a::after { display: none; }
   .site-header.over .theme-toggle { font-size: 12.5px !important; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.3); }
   .site-header.over .theme-toggle button { color: #fff !important; }
-  .cover { display: flex; position: absolute; z-index: 2; top: 62px; left: var(--gutter); right: var(--gutter); justify-content: space-between; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 12px; line-height: 1.45; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
-  .cover .issue { margin: 0; }
+  .cover { display: flex; position: absolute; z-index: 2; top: 62px; left: var(--gutter); right: var(--gutter); justify-content: flex-end; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 12px; line-height: 1.45; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
   .cover-lines { display: grid; justify-items: end; text-align: right; }
   .cover-lines span { opacity: .7; }
   .cover-lines a { color: #fff; }

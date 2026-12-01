@@ -42,7 +42,7 @@ export default async function Footer() {
         <div className="foot-grid">
           <div>
             <p className="foot-line">
-              Backend engineer in Kampala.
+              AI engineer in Kampala.
             </p>
             <a className="foot-mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
@@ -71,7 +71,6 @@ export default async function Footer() {
           <span>
             &copy; {year} {author}
           </span>
-          <span>Portfolio &mdash; Issue N&ordm; 01 &mdash; {year}</span>
           <a href="#top">Back to top &uarr;</a>
         </div>
       </div>

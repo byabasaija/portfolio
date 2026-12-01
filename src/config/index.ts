@@ -30,27 +30,29 @@ import {
 
 const config: Config = {
   avatar: "/images/profile.jpeg",
-  title: "Pascal Byabasaija - Backend Systems Engineer",
+  title: "Pascal Byabasaija - AI Engineer",
   description:
-    "Backend Systems Engineer with 5+ years building high-availability infrastructure, distributed systems, and developer tooling across fintech, healthcare, and SaaS.",
+    "AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
   author: "Pascal Byabasaija",
   keywords: [
     "Pascal Byabasaija",
+    "AI Engineer",
+    "LLM",
+    "RAG",
+    "Machine Learning",
     "Python",
-    "FastAPI",
-    "Software Engineering",
-    "Next.js",
-    "React",
+    "Go",
+    "Fintech",
   ],
   status: "A ship in harbor is safe, but thats not what ships are built for ⛵️",
   siteURL: "https://byabasaija.com",
   openGraph: {
     url: "https://byabasaija.com",
     type: "website",
-    siteName: "Pascal Byabasaija - Software Engineer",
-    title: "Pascal Byabasaija - Software Engineer",
+    siteName: "Pascal Byabasaija - AI Engineer",
+    title: "Pascal Byabasaija - AI Engineer",
     description:
-      "I'm Pascal Byabasaija, a Backend Systems Engineer with 5+ years building high-availability infrastructure, distributed systems, and developer tooling.",
+      "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
     images: [
       {
         url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
@@ -125,25 +127,27 @@ const config: Config = {
   ],
   homeMetaData: {
     metadataBase: new URL("https://www.byabasaija.com"),
-    title: "Pascal Byabasaija - Software Engineer",
+    title: "Pascal Byabasaija - AI Engineer",
     description:
-      "I'm Pascal Byabasaija, a Backend Systems Engineer with 5+ years building high-availability infrastructure, distributed systems, and developer tooling.",
+      "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
     authors: [{ name: "Pascal Byabasaija" }],
     creator: "Pascal Byabasaija",
     keywords: [
       "Pascal Byabasaija",
       "byabasaija",
-      "Software Engineering",
-      "Next.js",
-      "React",
+      "AI Engineer",
+      "LLM applications",
+      "RAG",
+      "Machine Learning",
+      "Fintech",
     ],
     openGraph: {
       url: "https://pascalbyabasaija.vercel.app",
       type: "website",
-      siteName: "Pascal Byabasaija - Software Engineer",
-      title: "Pascal Byabasaija - Backend Systems Engineer",
+      siteName: "Pascal Byabasaija - AI Engineer",
+      title: "Pascal Byabasaija - AI Engineer",
       description:
-        "I'm Pascal Byabasaija, a Backend Systems Engineer with 5+ years building high-availability infrastructure, distributed systems, and developer tooling.",
+        "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
       images: [
         {
           url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
@@ -156,9 +160,9 @@ const config: Config = {
     manifest: "/manifest.json",
     twitter: {
       card: "summary_large_image",
-      title: "Pascal Byabasaija - Backend Systems Engineer",
+      title: "Pascal Byabasaija - AI Engineer",
       description:
-        "I'm Pascal Byabasaija, a Backend Systems Engineer with 5+ years building high-availability infrastructure, distributed systems, and developer tooling.",
+        "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
     
     },
     icons: {
@@ -182,15 +186,10 @@ const config: Config = {
     pronouns: "He/Him",
     githubUsername: "Byabasaija",
     introduction: `
-Backend Systems Engineer with 5+ years building **high-availability infrastructure** across
-fintech, healthcare, and developer tooling. Focused on systems that stay up under load,
-recover from failure, and scale without rewrites.
+AI engineer building LLM applications, RAG systems and the infrastructure that keeps them reliable.
 
-Currently building fault-tolerant mobile banking infrastructure supporting **30+ SACCOs and
-75k+ monthly transactions**. Creator of **ChatAPI**, an open-source self-hosted chat infrastructure
-for real-time and AI-powered applications. 🚀
-
-**Self-motivated, open-source builder, obsessed with systems that work in production 👨🏻‍💻**
+Before AI, 5+ years in production backend and fintech: mobile banking for **30+ SACCOs and
+75k+ monthly transactions**. Creator of **ChatAPI**, **LexAI** and **indoc**.
     `,
     lifestyles: [
       
@@ -384,8 +383,8 @@ for real-time and AI-powered applications. 🚀
         name: "Ndejje University",
       },
     ],
-    jobTitle: "Backend Systems Engineer",
-    skills: "Backend Engineering, Distributed Systems, Payment Integrations, Go, Python, TypeScript, FastAPI, Django, Docker, AWS",
+    jobTitle: "AI Engineer",
+    skills: "LLM Applications, Retrieval-Augmented Generation, Machine Learning, Backend Engineering, Payment Systems, Python, Go, FastAPI, Docker, AWS",
     image: "https://byabasaija.com/images/profile.jpeg",
     url: "https://byabasaija.com/",
     sameAs: [

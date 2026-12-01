@@ -21,6 +21,7 @@ export default function HeroName({
 }: {
   lines: string[];
   role: string;
+  /** Small text printed under the barcode. */
   code: string;
 }) {
   const [typed, setTyped] = useState<string[]>(lines);
