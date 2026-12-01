@@ -1,7 +1,7 @@
 export interface CollegeOrUniversity {
   "@type": "CollegeOrUniversity";
   name: string;
-  sameAs: string;
+  sameAs?: string;
 }
 
 /**

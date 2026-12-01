@@ -23,8 +23,14 @@ export type Contact = {
   link?: string;
 };
 
+export type HeroImage = {
+  src: string;
+  alt: string;
+};
+
 export type Config = {
   avatar: string;
+  heroImage?: HeroImage;
   title: string;
   description: string;
   author: string;

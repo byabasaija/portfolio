@@ -1,0 +1,62 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="1200" height="630" fill="#1a1a1a"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff08" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <text x="600" y="68" text-anchor="middle" fill="#e9c46a" font-size="13" font-weight="600" letter-spacing="3">LOCAL RAG · NO API KEYS</text>
+  <text x="600" y="108" text-anchor="middle" fill="#e5e5e5" font-size="34" font-weight="700">LexAI — Legal Q&amp;A for East Africa</text>
+
+  <!-- ingest row -->
+  <text x="140" y="190" fill="#888" font-size="11" font-weight="600" letter-spacing="2">INGEST</text>
+  <rect x="140" y="205" width="170" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="225" y="233" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">Legal PDFs</text>
+  <text x="225" y="252" text-anchor="middle" fill="#888" font-size="10">Constitution · Land Act</text>
+
+  <rect x="370" y="205" width="170" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="455" y="233" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">Chunk</text>
+  <text x="455" y="252" text-anchor="middle" fill="#888" font-size="10">PyMuPDF · LangChain</text>
+
+  <rect x="600" y="205" width="170" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="685" y="233" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">Embed</text>
+  <text x="685" y="252" text-anchor="middle" fill="#888" font-size="10">nomic-embed-text</text>
+
+  <rect x="830" y="190" width="230" height="94" rx="14" fill="#1a1a1a" stroke="#e9c46a" stroke-width="2"/>
+  <text x="945" y="230" text-anchor="middle" fill="#e9c46a" font-size="15" font-weight="700">ChromaDB</text>
+  <text x="945" y="252" text-anchor="middle" fill="#888" font-size="10">vectors + SQLite registry</text>
+
+  <line x1="312" y1="237" x2="366" y2="237" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="542" y1="237" x2="596" y2="237" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="772" y1="237" x2="826" y2="237" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- query row -->
+  <text x="140" y="370" fill="#888" font-size="11" font-weight="600" letter-spacing="2">QUERY</text>
+  <rect x="140" y="385" width="170" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="225" y="413" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">POST /query</text>
+  <text x="225" y="432" text-anchor="middle" fill="#888" font-size="10">FastAPI</text>
+
+  <rect x="370" y="385" width="170" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="455" y="413" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">Retrieve top-k</text>
+  <text x="455" y="432" text-anchor="middle" fill="#888" font-size="10">similarity search</text>
+
+  <rect x="600" y="385" width="170" height="64" rx="10" fill="#1e2a1e" stroke="#3a5a3a"/>
+  <text x="685" y="413" text-anchor="middle" fill="#5a9a6a" font-size="14" font-weight="600">Generate</text>
+  <text x="685" y="432" text-anchor="middle" fill="#888" font-size="10">llama3.1:8b · Ollama</text>
+
+  <rect x="830" y="385" width="230" height="64" rx="10" fill="#242424" stroke="#3a3a3a"/>
+  <text x="945" y="413" text-anchor="middle" fill="#e5e5e5" font-size="14" font-weight="600">Answer + sources</text>
+  <text x="945" y="432" text-anchor="middle" fill="#888" font-size="10">cited by document and page</text>
+
+  <line x1="312" y1="417" x2="366" y2="417" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="542" y1="417" x2="596" y2="417" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="772" y1="417" x2="826" y2="417" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="945" y1="286" x2="470" y2="382" stroke="#e9c46a50" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+
+  <text x="600" y="540" text-anchor="middle" fill="#888" font-size="12">Runs entirely on your machine · latency and retrieval scores returned with every answer</text>
+</svg>

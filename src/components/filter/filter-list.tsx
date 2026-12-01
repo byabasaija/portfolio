@@ -1,4 +1,3 @@
-import React from "react";
 import { ProgressBarLink } from "@/components/progress-bar";
 
 interface FilterListProps {
@@ -9,12 +8,17 @@ interface FilterListProps {
 
 function FilterList({ path, selectedTag, blogTags }: FilterListProps) {
   return (
-    <ul className="filter-list">
-      {blogTags.map((tag, index) => (
-        <li className="filter-item" key={index}>
+    <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
+      {blogTags.map((tag) => (
+        <li key={tag}>
           <ProgressBarLink
             href={`/${path}?tag=${encodeURIComponent(tag)}`}
-            className={`filter-btn ${selectedTag === tag ? "active" : ""}`}
+            aria-current={selectedTag === tag ? "true" : undefined}
+            className={`border-b pb-1 transition-colors hover:text-accent ${
+              selectedTag === tag
+                ? "border-current text-ink"
+                : "border-transparent text-muted"
+            }`}
           >
             {tag}
           </ProgressBarLink>

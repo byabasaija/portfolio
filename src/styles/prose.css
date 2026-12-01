@@ -1,0 +1,95 @@
+/* Long-form markdown: posts and project write-ups. */
+.prose-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.prose-body h1,
+.prose-body h2,
+.prose-body h3,
+.prose-body h4,
+.prose-body h5,
+.prose-body h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 2.2em 0 0.75em;
+  scroll-margin-top: 1.5rem;
+}
+
+.prose-body h1 { font-size: 1.9rem; }
+.prose-body h2 { font-size: 1.6rem; }
+.prose-body h3 { font-size: 1.3rem; }
+.prose-body h4 { font-size: 1.1rem; }
+
+.prose-body p,
+.prose-body ul,
+.prose-body ol,
+.prose-body blockquote,
+.prose-body table,
+.prose-body pre {
+  margin: 0 0 1.25em;
+}
+
+.prose-body ul { list-style: disc; padding-left: 1.25rem; }
+.prose-body ul ul { list-style: circle; margin-bottom: 0; }
+.prose-body ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-body ol ol { list-style: lower-alpha; margin-bottom: 0; }
+.prose-body li { margin-bottom: 0.35em; }
+.prose-body li::marker { color: rgb(var(--c-muted)); }
+.prose-body li > p { margin-bottom: 0.35em; }
+
+.prose-body hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--c-line));
+  margin: 2.5em 0;
+}
+
+.prose-body img { max-width: 100%; height: auto; }
+
+.prose-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose-body th,
+.prose-body td {
+  border: 1px solid rgb(var(--c-line));
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose-body th { background: rgb(var(--c-surface-2)); }
+
+.prose-body :not(pre) > code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.875em;
+  background: rgb(var(--c-surface-2));
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.prose-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Fenced blocks without a language tag. */
+.prose-body pre:not([class*="language-"]) {
+  background: rgb(var(--c-surface-2));
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.prose-body .code-block code {
+  background: transparent !important;
+  padding: 0;
+  font-size: inherit;
+}

@@ -1,6 +1,4 @@
-import React from "react";
-import TimelineItem from "./timeline-item";
-import { TimelineItemProps } from "./timeline-item";
+import TimelineItem, { type TimelineItemProps } from "./timeline-item";
 
 interface TimelineListProps {
   items: TimelineItemProps[];
@@ -8,16 +6,9 @@ interface TimelineListProps {
 
 function TimelineList({ items }: TimelineListProps) {
   return (
-    <ol className="timeline-list">
-      {items.map((item, index) => (
-        <TimelineItem
-          key={index}
-          company={item.company}
-          location={item.location}
-          role={item.role}
-          duration={item.duration}
-          tasksMarkdown={item.tasksMarkdown}
-        />
+    <ol className="space-y-12">
+      {items.map((item) => (
+        <TimelineItem key={`${item.company}-${item.role}`} {...item} />
       ))}
     </ol>
   );

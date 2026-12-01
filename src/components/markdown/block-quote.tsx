@@ -13,7 +13,7 @@ interface BlockQuoteProps {
  */
 function BlockQuote({ children }: BlockQuoteProps) {
   return (
-    <blockquote className="border-l-4 border-gray-300 pl-4 text-white-2 text-xl italic font-serif">
+    <blockquote className="border-l-4 border-accent pl-4 text-lg italic text-muted">
       {children}
     </blockquote>
   );

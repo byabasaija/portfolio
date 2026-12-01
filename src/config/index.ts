@@ -60,12 +60,15 @@ const config: Config = {
       },
     ],
   },
+  // Set to show a photo in the home hero, for example:
+  // heroImage: { src: "/images/hero.jpg", alt: "Server racks" },
+  heroImage: undefined,
   navigationLinks: [
-    { path: "/", label: "About" },
-    { path: "/resume", label: "Resume" },
-    { path: "/portfolio", label: "Portfolio" },
-    { path: "/post", label: "Posts" },
-    // { path: "/gallery", label: "Gallery" },
+    { path: "/", label: "Home" },
+    { path: "/about", label: "About" },
+    { path: "/portfolio", label: "Work" },
+    { path: "/post", label: "Writing" },
+    { path: "/contact", label: "Contact" },
   ],
   contacts: [
     {
@@ -378,8 +381,7 @@ for real-time and AI-powered applications. 🚀
     alumniOf: [
       {
         "@type": "CollegeOrUniversity",
-        name: "National Central University",
-        sameAs: "https://www.ncu.edu.tw/",
+        name: "Ndejje University",
       },
     ],
     jobTitle: "Backend Systems Engineer",

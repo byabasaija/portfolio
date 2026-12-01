@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
+import matter from "gray-matter";
 
 type Metadata = {
   title: string;
@@ -9,6 +10,9 @@ type Metadata = {
   banner: string;
   alt?: string;
   image?: string;
+  startDate?: string;
+  endDate?: string;
+  order?: string;
 };
 
 export const getPortfolioPosts = async () => {
@@ -32,17 +36,22 @@ export const getPortfolioPosts = async () => {
       return {
         metadata: metadata as Metadata,
         slug,
+        // The line parser below skips YAML lists, so read tags with gray-matter.
+        tags: (matter(fileContent).data.tags ?? []) as string[],
         tweetIds: extractTweetIds(content),
         content,
       };
     }),
   );
 
-  // Sort posts by date once, not on every request
+  // `order` in the frontmatter wins; otherwise newest first.
+  const rank = (p: (typeof posts)[number]) =>
+    p.metadata.order ? Number(p.metadata.order) : Infinity;
   return posts.sort(
     (a, b) =>
+      rank(a) - rank(b) ||
       new Date(b.metadata.publishedAt).getTime() -
-      new Date(a.metadata.publishedAt).getTime(),
+        new Date(a.metadata.publishedAt).getTime(),
   );
 };
 

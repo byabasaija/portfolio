@@ -25,6 +25,15 @@ function MarkdownRenderer({ className, content }: MarkdownRendererProps) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeRaw, rehypeGithubAlerts]}
       components={{
+        // Highlighted blocks bring their own wrapper, so drop the outer <pre>.
+        pre: ({ node, children, ...props }: any) =>
+          /language-/.test(
+            String(node?.children?.[0]?.properties?.className ?? ""),
+          ) ? (
+            <>{children}</>
+          ) : (
+            <pre {...props}>{children}</pre>
+          ),
         p: ({ node, children, ...props }) => (
           <Paragraph node={node} children={children} {...props} />
         ),
@@ -32,30 +41,6 @@ function MarkdownRenderer({ className, content }: MarkdownRendererProps) {
         sup: "sup",
         sub: "sub",
         img: (props) => <MarkdownImage src={props.src ?? ""} alt={props.alt} />,
-        ul: (props) => (
-          <ul
-            {...props}
-            style={{
-              paddingLeft: "1.0rem",
-            }}
-          />
-        ),
-        ol: (props) => (
-          <ol
-            {...props}
-            style={{
-              paddingLeft: "1.0rem",
-            }}
-          />
-        ),
-        li: (props) => (
-          <li
-            {...props}
-            style={{
-              marginBottom: "0.15rem",
-            }}
-          />
-        ),
         h1: ({ children, ...props }) => (
           <AnchorHeader level={1} {...props}>
             {children}

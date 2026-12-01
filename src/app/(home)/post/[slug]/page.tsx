@@ -1,13 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { longDate } from "@/lib/dates";
 import { notFound } from "next/navigation";
-import { unstable_noStore as noStore } from "next/cache";
-import MarkdownRenderer from "@/components/markdown/markdown-renderer";
+import Article from "@/components/site/article";
 import { getBlogPosts } from "@/lib/db/v1/post";
 import { LuFacebook, LuTwitter } from "react-icons/lu";
-
-import "@/styles/blog/blog-text.css";
 
 type tParams = Promise<{ slug: string }>;
 
@@ -59,55 +57,10 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(date: string) {
-  noStore();
-  let currentDate = new Date().getTime();
-  if (!date.includes("T")) {
-    date = `${date}T00:00:00`;
-  }
-  let targetDate = new Date(date).getTime();
-  let timeDifference = Math.abs(currentDate - targetDate);
-  let daysAgo = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-
-  let fullDate = new Date(date).toLocaleString("en-us", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-
-  let daysLater: number = 0;
-  if (targetDate > currentDate) {
-    daysLater = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-  }
-
-  if (daysLater > 365) {
-    return `${fullDate} (${daysLater}d later)`;
-  } else if (daysLater > 30) {
-    const weeksAgo = Math.floor(daysLater / 7);
-    return `${fullDate} (${weeksAgo}w later)`;
-  } else if (daysLater > 7) {
-    const monthsAgo = Math.floor(daysLater / 30);
-    return `${fullDate} (${monthsAgo}mo later)`;
-  } else if (daysAgo < 1) {
-    return "Today";
-  } else if (daysAgo < 7) {
-    return `${fullDate} (${daysAgo}d ago)`;
-  } else if (daysAgo < 30) {
-    const weeksAgo = Math.floor(daysAgo / 7);
-    return `${fullDate} (${weeksAgo}w ago)`;
-  } else if (daysAgo < 365) {
-    const monthsAgo = Math.floor(daysAgo / 30);
-    return `${fullDate} (${monthsAgo}mo ago)`;
-  } else {
-    const yearsAgo = Math.floor(daysAgo / 365);
-    return `${fullDate} (${yearsAgo}y ago)`;
-  }
-}
-
 export default async function Post(props: { params: tParams }) {
   const { slug } = await props.params;
-  let posts = await getBlogPosts();
-  let post = posts.find((post) => post.slug === slug);
+  const posts = await getBlogPosts();
+  const post = posts.find((post) => post.slug === slug);
 
   if (!post) {
     notFound();
@@ -117,56 +70,37 @@ export default async function Post(props: { params: tParams }) {
   const shareText = `Check out this post:`;
 
   return (
-    <div className="overflow-x-hidden">
-      <article>
-        <section className="blog-text">
-          <header>
-            <h1 className="relative pb-[7px] mb-[30px] font-semibold text-3xl text-light-gray after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-[30px] after:h-[3px] after:rounded-sm  after:bg-text-gradient-yellow sm:pb-[15px] sm:after:w-[40px] sm:after:h-[5px] md:pb-[20px]">
-              {"Pascal's Blog"}
-            </h1>
-          </header>
-          <h1 className="font-semibold text-2xl sm:text-3xl md:text-4xl text-white-2 max-w-full sm:max-w-[650px]">
-            <MarkdownRenderer content={post.metadata.title} />
-          </h1>
-          <div className="flex flex-wrap items-center justify-between gap-y-2 mt-4 text-sm w-full text-neutral-600 dark:text-neutral-400">
-            <div className="flex items-center space-x-2">
-              <span>{formatDate(post.metadata.publishedAt)}</span>
-              <span
-                className="w-1 h-1 bg-current rounded-full"
-                aria-hidden="true"
-              ></span>
-              <span>{post.metadata.category}</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Link
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-orange-yellow-crayola transition-colors"
-                aria-label="Share on Facebook"
-              >
-                <LuFacebook className="w-5 h-5" />
-              </Link>
-              <Link
-                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-orange-yellow-crayola transition-colors"
-                aria-label="Share on Twitter"
-              >
-                <LuTwitter className="w-5 h-5" />
-              </Link>
-            </div>
+    <Article
+      back={{ href: "/post", label: "All writing" }}
+      title={post.metadata.title}
+      content={post.content}
+      meta={
+        <>
+          <p>
+            {longDate(post.metadata.publishedAt)} · {post.metadata.category}
+          </p>
+          <div className="flex items-center gap-3">
+            <Link
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-accent"
+              aria-label="Share on Facebook"
+            >
+              <LuFacebook className="size-5" />
+            </Link>
+            <Link
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-accent"
+              aria-label="Share on X"
+            >
+              <LuTwitter className="size-5" />
+            </Link>
           </div>
-          <div className="separator"></div>
-          <div className="flex justify-center">
-            <div className="w-full sm:w-[90%] lg:w-[80%] xl:w-[80%] min-w-0">
-              <MarkdownRenderer content={post.content} />
-            </div>
-          </div>
-        </section>
-      </article>
-
-    </div>
+        </>
+      }
+    />
   );
 }

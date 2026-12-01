@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 
 export default function Resume() {
   return (
-    <article>
-      <PageHeader header="Pascal's Resume" />
+    <div className="shell pb-12">
+      <PageHeader header="Resume" />
       <DownloadCV />
       <TimeLine data={professionalExperiences} />
       <TimeLine data={educations} />
       <TimeLine data={awardLeaderships} />
       {/* <TimeLine data={teachingExperiences} /> */}
-    </article>
+    </div>
   );
 }

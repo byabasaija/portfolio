@@ -17,7 +17,7 @@ interface CodeBlockProps {
  */
 function CodeBlock({ language, children }: CodeBlockProps) {
   return (
-    <div className="overflow-x-auto w-full my-6 rounded-lg text-sm">
+    <div className="code-block my-6 w-full overflow-x-auto rounded-lg text-sm">
       <SyntaxHighlighter
         style={oneDark}
         PreTag="div"

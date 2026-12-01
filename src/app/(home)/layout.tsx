@@ -2,32 +2,30 @@ import Script from "next/script";
 
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 
-import { roboto } from "@/app/fonts";
 import Header from "@/components/layout/header";
-import SideBar from "@/components/layout/side-bar";
+import Footer from "@/components/site/footer";
+import SiteMotion from "@/components/site/motion";
 import { ProgressBar } from "@/components/progress-bar";
 import { WebVitals } from "@/components/web-vitals";
-import ChatWidget from "@/components/chat/widget";
 import config from "@/config";
+import { themeInitScript } from "@/lib/theme";
 
 import type { Metadata } from "next";
 import type { JsonLdHtml } from "@/types/json-ld";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 
+import "@/app/fonts.css";
 import "@/app/globals.css";
+import "@/styles/site.css";
 
 const {
   googleAnalyticId,
   googleTagManagerId,
-  about,
-  avatar,
-  status,
+  author,
   navigationLinks,
   jsonLdPerson,
   homeMetaData,
 } = config;
-
-const { firstName, lastName, middleName, preferredName } = about;
 
 export const metadata: Metadata = homeMetaData;
 
@@ -39,34 +37,43 @@ const addJsonLd = (): JsonLdHtml => {
 
 function HomeLayout({ children }: { readonly children: React.ReactNode }) {
   return (
-    <html lang="en" className={roboto.className}>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link
+          rel="preload"
+          href="/fonts/CreatoDisplay-Medium.otf"
+          as="font"
+          type="font/otf"
+          crossOrigin="anonymous"
+        />
+      </head>
       <WebVitals gaId={googleAnalyticId} />
-      <body>
-        <ProgressBar className="fixed top-0 h-1 bg-vegas-gold">
-          
-          <main>
-            <SideBar
-              avatar={avatar}
-              firstName={firstName}
-              lastName={lastName}
-              middleName={middleName}
-              preferredName={preferredName}
-              status={status}
-            />
-            <div className="main-content">
-              <Header navigationLinks={navigationLinks} />
-              {children}
-            </div>
-          </main>
+      <body id="top">
+        {/* First-visit loader. Words are drawn by CSS from data attributes so
+            they never show up as page text or in link previews. */}
+        <div className="loader" aria-hidden="true">
+          <div className="bar">
+            <div className="fill" />
+          </div>
+          <div className="loader-label">
+            <span className="ld-txt" data-t="Loading…" />
+            <span className="count" data-n="0" />
+          </div>
+        </div>
+        <ProgressBar className="fixed top-0 z-[60] h-[2px] bg-ink">
+          <Header name={author} navigationLinks={navigationLinks} />
+          <main>{children}</main>
+          <Footer />
         </ProgressBar>
+        <SiteMotion />
         <Script
           id="application/ld+json"
           type="application/ld+json"
           dangerouslySetInnerHTML={addJsonLd()}
           key="byabasaija-website-jsonld"
         />
-      <Analytics />
-      <ChatWidget />
+        <Analytics />
       </body>
       <GoogleAnalytics gaId={googleAnalyticId} />
       <GoogleTagManager gtmId={googleTagManagerId} />
