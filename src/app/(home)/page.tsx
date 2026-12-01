@@ -11,7 +11,6 @@ const { about, avatar, author, heroImage } = config;
 
 export default async function Home() {
   const projects = (await getPortfolioPosts()).slice(0, 6);
-  const year = new Date().getFullYear();
   const portrait = heroImage ?? { src: avatar, alt: `Portrait of ${author}` };
   const img = (slug: string) =>
     projects.find((p) => p.slug === slug)?.metadata.banner ??
@@ -19,15 +18,15 @@ export default async function Home() {
 
   // Each line of the statement shows a matching project when hovered.
   const statement = [
-    { word: "Backend,", img: img("chatapi") },
-    { word: "AI,", img: img("lexai") },
-    { word: "Data,", img: img("maize-prices") },
+    { word: "LLMs,", img: img("chatapi") },
+    { word: "RAG,", img: img("lexai") },
+    { word: "ML,", img: img("maize-prices") },
     { word: "Tooling.", img: img("indoc") },
   ];
 
   return (
     <>
-      {/* 1. Portrait + name, like a magazine cover on phones */}
+      {/* 1. Portrait + name; on phones the project list sits over the photo */}
       <section className="hero-split">
         <div className="portrait">
           <Image
@@ -46,13 +45,8 @@ export default async function Home() {
           </div>
         </div>
         <div className="cover">
-          <p className="issue">
-            Portfolio
-            <br />
-            Issue N&ordm; 01 / {year}
-          </p>
-          <nav className="cover-lines" aria-label="In this issue">
-            <span>Inside</span>
+          <nav className="cover-lines" aria-label="Projects">
+            <span>Projects</span>
             {projects.map((p, i) => (
               <ProgressBarLink key={p.slug} href={`/portfolio/${p.slug}`}>
                 {String(i + 1).padStart(2, "0")} {p.metadata.title}
@@ -62,8 +56,8 @@ export default async function Home() {
         </div>
         <HeroName
           lines={[about.firstName, about.lastName]}
-          role="Backend engineer"
-          code={`${year} 0101 001`}
+          role="AI Engineer"
+          code="EST. 2020"
         />
       </section>
 
@@ -72,7 +66,7 @@ export default async function Home() {
         <div>
           <h2
             className="statement drift"
-            aria-label="Backend, AI, data, tooling."
+            aria-label="LLMs, RAG, ML, tooling."
           >
             {statement.map(({ word, img }) => (
               <span key={word} aria-hidden="true">
@@ -106,7 +100,9 @@ export default async function Home() {
               </span>
             </h2>
             <p className="lede reveal">
-              Open-source tools I&rsquo;ve built and shipped.
+              AI systems built to hold up in production. Five years of
+              fintech taught me to build things that can&rsquo;t afford to
+              fail.
             </p>
             <ProgressBarLink href="/portfolio" className="btn reveal">
               All work

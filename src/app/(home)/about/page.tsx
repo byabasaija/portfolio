@@ -15,20 +15,20 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    title: "Backend systems",
-    text: "APIs in Python and Go that stay up under load.",
+    title: "LLM applications",
+    text: "Chat, bots and streaming wired into real products.",
   },
   {
-    title: "AI integration",
-    text: "RAG, streaming and bots wired into real products.",
+    title: "RAG & retrieval",
+    text: "Answers grounded in your documents, with sources.",
   },
   {
-    title: "Real-time",
-    text: "WebSockets, presence and delivery that survives a dropped connection.",
+    title: "ML models",
+    text: "From raw data to a deployed API, evaluated honestly.",
   },
   {
-    title: "Developer tooling",
-    text: "Open-source CLIs and servers other developers use.",
+    title: "AI infrastructure",
+    text: "The backend that keeps AI features fast and reliable.",
   },
 ];
 
@@ -47,7 +47,7 @@ const steps = [
   },
 ];
 
-const tools = ["Python", "Go", "FastAPI", "PostgreSQL", "Docker", "AWS"];
+const tools = ["Python", "Ollama", "ChromaDB", "scikit-learn", "FastAPI", "Go"];
 
 export default async function About() {
   const projects = await getPortfolioPosts();
@@ -66,11 +66,12 @@ export default async function About() {
             About me
           </h1>
           <p className="bio reveal">
-            I&rsquo;m Pascal, a backend engineer in Kampala.
+            I&rsquo;m Pascal, an AI engineer in Kampala.
           </p>
           <p className="bio reveal">
-            I build systems that keep working when things fail, and I share
-            the tools I make along the way.
+            Before AI, I spent 5 years building payments and lending
+            systems: mobile banking for 30+ SACCOs, 75k+ transactions a month.
+            Now I bring that reliability to LLM products.
           </p>
           <div className="actions reveal">
             <ProgressBarLink href="/portfolio" className="btn">

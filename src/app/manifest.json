@@ -1,5 +1,5 @@
 {
-    "name": "Pascal Byabasaija - Fullstack Software Engineer",
+    "name": "Pascal Byabasaija - AI Engineer",
     "short_name": "pascalbyabasaija",
     "categories": [
         "portfolio",
@@ -7,7 +7,7 @@
         "personal",
         "web development"
     ],
-    "description": "I'm Pascal Byabasaija, a Software Engineer with 4+ years of success in Agile Development, Full-Stack Engineering, and Software Architecture.",
+    "description": "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
     "start_url": "/",
     "display": "standalone",
     "lang": "en-US",
