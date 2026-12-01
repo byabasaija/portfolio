@@ -1,0 +1,30 @@
+---
+title: "Maize Price Model"
+category: Open source · ML
+order: 4
+startDate: 2026-05-20
+endDate: 2026-06-16
+publishedAt: 2026-06-16
+summary: "Predicting maize prices at Owino market, Kampala, from raw WFP data to a deployed API."
+tags:
+  - Python
+  - scikit-learn
+  - FastAPI
+  - Hugging Face
+banner: /images/banner/posts/maize-prices.jpg
+alt: "Error of every model against a 3-month rolling average"
+---
+
+An end-to-end ML project: clean 15 years of World Food Programme prices, engineer features, train models and serve the best one as an API.
+
+## The honest result
+
+A 3-month rolling average (error of 196 UGX/kg) beat every model I trained. The best one, a Random Forest using Kenyan and Tanzanian prices, came close at 216 and is the one deployed. One promising model scored 224 only because it used data that wouldn't exist yet at prediction time. Without that leak it scored 268.
+
+## What's in it
+
+- Ten notebooks, from exploration through six model versions and a Prophet experiment.
+- A FastAPI service that fetches live regional prices, global maize prices and exchange rates.
+- Datasets and the model published on Hugging Face.
+
+[GitHub](https://github.com/byabasaija/east-africa-food-prices) · [The full write-up](/post/i-built-6-ml-models-to-predict-uganda-maize-prices)

@@ -1,0 +1,12 @@
+/* Self-hosted so builds never depend on a font CDN.
+   Creato Display (SIL OFL, see /public/fonts/CreatoDisplay-OFL.txt) for type,
+   Chivo Mono for labels, nav and buttons. @import must stay first. */
+@import "@fontsource/chivo-mono/400.css";
+@import "@fontsource/chivo-mono/500.css";
+
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-ExtraBold.otf") format("opentype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Black.otf") format("opentype"); font-weight: 900; font-display: swap; }

@@ -1,26 +1,16 @@
-import IconTitle from "./icon-title";
 import TimelineList from "./timeline-list";
-import type { ProfessionalExperience } from "@/types/resume";
-import type { Education } from "@/types/resume";
-// import type { AwardLeaderships } from "@/types/resume";
-// import type { TeachingExperience } from "@/types/resume";
+import type { ProfessionalExperience, Education } from "@/types/resume";
 
 interface TimeLineProps {
-  data:
-    | ProfessionalExperience
-    | Education
-    // | AwardLeaderships
-    // | TeachingExperience;
+  data: ProfessionalExperience | Education;
 }
 
 function TimeLine({ data }: TimeLineProps) {
-  const { icon } = data;
-  const { title } = data;
-  const { items } = data;
+  const { title, items } = data;
 
   return (
-    <section className="timeline">
-      <IconTitle icon={icon} title={title} />
+    <section className="border-t border-line py-12">
+      <h2 className="mb-10 text-3xl font-bold tracking-tight">{title}</h2>
       <TimelineList items={items} />
     </section>
   );

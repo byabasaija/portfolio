@@ -14,14 +14,14 @@ function MarkdownImage({ src, alt }: MarkdownImageProps) {
   return (
     <div className="my-10 text-center">
       <div
-        className="relative mx-auto rounded-2xl overflow-hidden max-h-[200px] sm:max-h-[400px]"
+        className="relative mx-auto rounded-md overflow-hidden max-h-[200px] sm:max-h-[400px]"
         style={{
           maxWidth: "100%",
           aspectRatio: aspectRatio,
         }}
       >
         <Image
-          className="object-contain rounded-2xl"
+          className="object-contain rounded-md"
           src={src}
           alt={alt ?? "Image"}
           fill
@@ -33,7 +33,7 @@ function MarkdownImage({ src, alt }: MarkdownImageProps) {
         />
       </div>
       {alt && (
-        <div className="mt-2 text-sm text-light-gray-70 text-center mb-4">
+        <div className="mt-2 font-mono text-xs text-muted text-center mb-4">
           {alt}
         </div>
       )}

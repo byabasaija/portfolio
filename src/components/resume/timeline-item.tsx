@@ -1,7 +1,6 @@
-import React from "react";
 import MarkdownRenderer from "@/components/markdown/markdown-renderer";
 
-import "@/styles/resume/timeline-item.css";
+import "@/styles/prose.css";
 
 export interface TimelineItemProps {
   company: string;
@@ -19,18 +18,18 @@ function TimelineItem({
   tasksMarkdown,
 }: TimelineItemProps) {
   return (
-    <li className="timeline-item">
-      <h4 className="text-white-2 font-bold leading-[1.3] mb-2">
-        {company}
-        <span>📍 {location}</span>
-      </h4>
-      <p className="text-orange-yellow-crayola inline">
-        {role}
-        <span className="text-white-1 float-right">🗓️ {duration}</span>
-      </p>
-      <br />
-      <div className="timeline-text">
-        <MarkdownRenderer content={tasksMarkdown} />
+    <li className="grid gap-4 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <div className="font-mono text-sm leading-6 text-muted">
+        <p className="text-ink">{duration}</p>
+        <p>{location}</p>
+      </div>
+      <div className="min-w-0">
+        <h3 className="text-xl font-bold leading-snug">{role}</h3>
+        <p className="text-lg text-accent">{company}</p>
+        <MarkdownRenderer
+          className="prose-body mt-3 max-w-[68ch]"
+          content={tasksMarkdown}
+        />
       </div>
     </li>
   );

@@ -1,0 +1,29 @@
+---
+title: "LexAI"
+category: Open source · Python
+order: 3
+startDate: 2026-06-30
+endDate: 2026-10-17
+publishedAt: 2026-10-17
+summary: "Ask legal questions in plain English and get answers cited from Ugandan law."
+tags:
+  - Python
+  - FastAPI
+  - RAG
+  - Ollama
+  - ChromaDB
+banner: /images/banner/projects/lexai.svg
+alt: "LexAI ingest and query pipeline"
+---
+
+LexAI answers legal questions from real texts, including the Uganda Constitution, the Land Act and the Employment Act. Every answer comes with the document and page it was drawn from.
+
+## How it works
+
+- PDFs are parsed with PyMuPDF, chunked, embedded with `nomic-embed-text` and stored in ChromaDB.
+- `POST /query` retrieves the closest passages and has `llama3.1:8b` answer from them alone.
+- Each response reports retrieval scores and timings, so slow or weak answers are easy to trace.
+
+It runs entirely on your machine: no API keys, no cloud cost. I built it to go deep on LLM inference, retrieval and observability.
+
+[GitHub](https://github.com/byabasaija/lexai)

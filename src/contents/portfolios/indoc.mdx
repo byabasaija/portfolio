@@ -1,0 +1,30 @@
+---
+title: "indoc"
+category: Open source · Go
+order: 2
+startDate: 2026-11-01
+endDate: 2026-11-30
+publishedAt: 2026-11-20
+summary: "Documentation that fails CI when it stops matching the code."
+tags:
+  - Go
+  - CLI
+  - CI
+  - Developer tooling
+banner: /images/banner/projects/indoc.png
+alt: "indoc check failing on a stale page"
+---
+
+Docs rot quietly. A function gains a parameter, and the guide that explains it keeps describing the old one until a user hits it. indoc ties every Markdown page to the code it describes, and fails the pull request when the two drift apart.
+
+## How it works
+
+- Each page lists the source files it covers and cites the functions it explains.
+- `indoc check` compares the code with what each page was last checked against. A changed signature fails the build and names the page.
+- Comments, formatting and private helpers are ignored, so it doesn't cry wolf.
+- Routes, env vars and CLI commands are pulled straight from Django, FastAPI, Express, Next.js, NestJS and Cobra projects.
+- Builds a static docs site with search and dark mode.
+
+One binary. No Node, no Python, no API key. A coding agent writes the pages; indoc itself never calls a model.
+
+[GitHub](https://github.com/byabasaija/indoc) · [Docs](https://byabasaija.github.io/indoc/)
