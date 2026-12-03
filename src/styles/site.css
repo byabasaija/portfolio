@@ -381,7 +381,7 @@ html:not(.js) .shutter { display: none; }
 .row-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .row-link:focus-visible { outline: none; }
 .row-link:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 18px; }
-.row-gh { position: relative; z-index: 1; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.row-gh { position: relative; z-index: 1; white-space: nowrap; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .2s; }
 .row-gh:hover { text-decoration-color: var(--ink); }
 
 /* ---------- WORK: contributions to other projects ---------- */

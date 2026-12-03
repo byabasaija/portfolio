@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import Header from "@/components/layout/header";
 import Footer from "@/components/site/footer";
@@ -20,7 +20,6 @@ import "@/styles/site.css";
 
 const {
   googleAnalyticId,
-  googleTagManagerId,
   author,
   navigationLinks,
   jsonLdPerson,
@@ -42,9 +41,9 @@ function HomeLayout({ children }: { readonly children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link
           rel="preload"
-          href="/fonts/CreatoDisplay-Medium.otf"
+          href="/fonts/CreatoDisplay-Medium.woff2"
           as="font"
-          type="font/otf"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
       </head>
@@ -65,7 +64,6 @@ function HomeLayout({ children }: { readonly children: React.ReactNode }) {
         <Analytics />
       </body>
       <GoogleAnalytics gaId={googleAnalyticId} />
-      <GoogleTagManager gtmId={googleTagManagerId} />
     </html>
   );
 }

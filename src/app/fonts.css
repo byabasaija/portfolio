@@ -4,9 +4,9 @@
 @import "@fontsource/chivo-mono/400.css";
 @import "@fontsource/chivo-mono/500.css";
 
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-ExtraBold.otf") format("opentype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Black.otf") format("opentype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Creato Display"; src: url("/fonts/CreatoDisplay-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
