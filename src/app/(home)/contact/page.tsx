@@ -15,7 +15,7 @@ export default function Contact() {
     <section className="shell ct">
       <TypedTitle className="ct-title" text="Let’s work together." />
       <p className="ct-lede reveal">
-        Email is quickest.
+        Open to remote backend roles in Python and AI. Email is quickest.
       </p>
       <ul className="ct-list">
         {ways.map(({ title, content, link }, i) => (
