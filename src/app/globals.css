@@ -17,10 +17,9 @@ html[data-theme="light"] {
   --c-faint: 117 117 117;
   --c-on-ink: 255 255 255;
   --c-accent: 65 65 65;
-  /* closing section + footer: an Oxblood accent */
-  --c-band: 74 20 24;
-  --c-band-ink: 243 233 220;
-  --c-band-muted: 167 137 132;
+  --c-band: 65 65 65;
+  --c-band-ink: 255 255 255;
+  --c-band-muted: 170 170 170;
   --step-idle: #4a4a4a;
   --step-active: #1e1e1e;
   --tool-grey: #d9d9d6;
@@ -29,27 +28,26 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
-/* Oxblood: deep wine, cream type. */
-html[data-theme="oxblood"] {
-  --c-bg: 74 20 24;
-  --c-panel: 84 26 30;
-  --c-surface: 90 28 33;
-  --c-surface-2: 94 33 38;
-  --c-line: 106 42 47;
-  --c-ink: 243 233 220;
-  --c-ink-strong: 255 250 242;
-  --c-muted: 217 196 177;
-  --c-faint: 167 131 122;
-  --c-on-ink: 74 20 24;
-  --c-accent: 243 233 220;
-  --c-band: 47 11 14;
-  --c-band-ink: 243 233 220;
-  --c-band-muted: 155 134 127;
-  --step-idle: #3a1013;
-  --step-active: #6e2229;
-  --tool-grey: #6a2a2f;
-  --header-bg: rgba(74, 20, 24, 0.9);
-  --stmt-edge: #3e1013;
+html[data-theme="dark"] {
+  --c-bg: 18 18 18;
+  --c-panel: 26 26 26;
+  --c-surface: 30 30 30;
+  --c-surface-2: 36 36 36;
+  --c-line: 46 46 46;
+  --c-ink: 235 235 232;
+  --c-ink-strong: 255 255 255;
+  --c-muted: 163 163 158;
+  --c-faint: 110 110 106;
+  --c-on-ink: 18 18 18;
+  --c-accent: 235 235 232;
+  --c-band: 29 29 29;
+  --c-band-ink: 235 235 232;
+  --c-band-muted: 142 142 140;
+  --step-idle: #262626;
+  --step-active: #3a3a3a;
+  --tool-grey: #3a3a3a;
+  --header-bg: rgba(18, 18, 18, 0.88);
+  --stmt-edge: #1b1b1b;
   color-scheme: dark;
 }
 
