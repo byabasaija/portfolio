@@ -2,11 +2,11 @@ export const THEMES = ["light", "oxblood"] as const;
 export type Theme = (typeof THEMES)[number];
 
 export const THEME_STORAGE_KEY = "theme";
-export const DEFAULT_THEME: Theme = "oxblood";
+export const DEFAULT_THEME: Theme = "light";
 
 /**
  * Runs before first paint:
- * - applies the saved theme, else the default (oxblood), so nothing flashes;
+ * - applies the saved theme, else the default (light), so nothing flashes;
  * - marks the page as having JS (motion CSS is scoped to `.js`).
  */
 export const themeInitScript = `
