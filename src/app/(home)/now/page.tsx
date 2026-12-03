@@ -24,7 +24,7 @@ const now = [
   },
   {
     label: "Open source",
-    text: "Contributing data-retention features to grit, a Go framework, and maintaining indoc.",
+    text: "Contributing to open-source projects in Go and Python.",
   },
 ];
 
