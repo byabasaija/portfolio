@@ -51,7 +51,16 @@ export default function HowSteps({ heading, steps }: { heading: string; steps: S
               >
                 <span className="line" />
                 <span className="head">
-                  <i>&rarr;</i>
+                  <svg viewBox="0 0 10 14" width="10" height="14">
+                    <path
+                      d="M1.5 1.5 8.5 7l-7 5.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </span>
               </div>
             )}
