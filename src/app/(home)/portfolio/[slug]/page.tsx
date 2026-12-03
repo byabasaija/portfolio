@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import config from "@/config";
 import Article from "@/components/site/article";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
 import { yearRange } from "@/lib/dates";
@@ -34,7 +35,7 @@ export async function generateMetadata({
     description,
     openGraph: {
       title,
-      siteName: "Pascal Byabasaija - AI Engineer",
+      siteName: config.title,
       description,
       type: "article",
       publishedTime,

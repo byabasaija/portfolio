@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
                   textTransform: "uppercase",
                 }}
               >
-                {config.author} · {config.role}
+                {config.author}
               </div>
             </div>
           ) : (

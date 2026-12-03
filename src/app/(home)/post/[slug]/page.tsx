@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { longDate } from "@/lib/dates";
 import { notFound } from "next/navigation";
+import config from "@/config";
 import Article from "@/components/site/article";
 import { getBlogPosts } from "@/lib/db/v1/post";
 import { LuFacebook, LuTwitter } from "react-icons/lu";
@@ -36,7 +37,7 @@ export async function generateMetadata({
     description,
     openGraph: {
       title,
-      siteName: "Pascal Byabasaija - AI Engineer",
+      siteName: config.title,
       description,
       type: "article",
       publishedTime,
