@@ -1,12 +1,9 @@
 import Script from "next/script";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
-
 import Header from "@/components/layout/header";
 import Footer from "@/components/site/footer";
 import SiteMotion from "@/components/site/motion";
 import { ProgressBar } from "@/components/progress-bar";
-import { WebVitals } from "@/components/web-vitals";
 import config from "@/config";
 import { themeInitScript } from "@/lib/theme";
 
@@ -19,7 +16,6 @@ import "@/app/globals.css";
 import "@/styles/site.css";
 
 const {
-  googleAnalyticId,
   author,
   navigationLinks,
   jsonLdPerson,
@@ -47,7 +43,6 @@ function HomeLayout({ children }: { readonly children: React.ReactNode }) {
           crossOrigin="anonymous"
         />
       </head>
-      <WebVitals gaId={googleAnalyticId} />
       <body id="top">
         <ProgressBar className="fixed top-0 z-[60] h-[2px] bg-ink">
           <Header name={author} navigationLinks={navigationLinks} />
@@ -63,7 +58,6 @@ function HomeLayout({ children }: { readonly children: React.ReactNode }) {
         />
         <Analytics />
       </body>
-      <GoogleAnalytics gaId={googleAnalyticId} />
     </html>
   );
 }
