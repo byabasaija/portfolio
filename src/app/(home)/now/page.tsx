@@ -15,6 +15,10 @@ const UPDATED = "December 2026";
 
 const now = [
   {
+    label: "Open to",
+    text: "Remote backend roles in Python and AI.",
+  },
+  {
     label: "Work",
     text: "Building mobile banking and payment systems at DMARK Mobile, in Python and Django.",
   },
