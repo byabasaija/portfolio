@@ -15,20 +15,20 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    title: "LLM applications",
-    text: "Chat, bots and streaming wired into real products.",
+    title: "Backend APIs",
+    text: "Python services in Django and FastAPI that hold up under load.",
   },
   {
-    title: "RAG & retrieval",
-    text: "Answers grounded in your documents, with sources.",
+    title: "Payments",
+    text: "Mobile money, bulk payouts and reconciliation.",
   },
   {
-    title: "ML models",
-    text: "From raw data to a deployed API, evaluated honestly.",
+    title: "Integrations",
+    text: "Webhooks, idempotency and retries across third-party APIs.",
   },
   {
-    title: "AI infrastructure",
-    text: "The backend that keeps AI features fast and reliable.",
+    title: "AI systems",
+    text: "RAG and LLM features built on a solid backend.",
   },
 ];
 
@@ -47,7 +47,7 @@ const steps = [
   },
 ];
 
-const tools = ["Python", "Ollama", "ChromaDB", "scikit-learn", "FastAPI", "Go"];
+const tools = ["Python", "Django", "FastAPI", "PostgreSQL", "Redis", "Go"];
 
 export default async function About() {
   const projects = await getPortfolioPosts();
@@ -66,12 +66,12 @@ export default async function About() {
             About me
           </h1>
           <p className="bio reveal">
-            I&rsquo;m Pascal, an AI engineer in Kampala.
+            I&rsquo;m Pascal, a backend engineer in Kampala.
           </p>
           <p className="bio reveal">
-            Before AI, I spent 5 years building payments and lending
-            systems: mobile banking for 30+ SACCOs, 75k+ transactions a month.
-            Now I bring that reliability to LLM products.
+            5+ years in Python across healthcare, marketplaces and fintech.
+            Today I build mobile banking for 30+ SACCOs and 75k+ transactions
+            a month, and AI systems in my open-source work.
           </p>
           <div className="actions reveal">
             <ProgressBarLink href="/portfolio" className="btn">

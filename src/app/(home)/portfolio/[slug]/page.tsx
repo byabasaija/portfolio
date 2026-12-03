@@ -26,8 +26,8 @@ export async function generateMetadata({
     banner,
   } = post.metadata;
   let ogImage = banner
-    ? `https://byabasaija.com${banner}`
-    : `https://byabasaija.com/og?title=${title}`;
+    ? `https://byabasaija.vercel.app${banner}`
+    : `https://byabasaija.vercel.app/og?title=${title}`;
 
   return {
     title,
@@ -38,7 +38,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `https://byabasaija.com/portfolio/${post.slug}`,
+      url: `https://byabasaija.vercel.app/portfolio/${post.slug}`,
       locale: "en_US",
       images: [
         {

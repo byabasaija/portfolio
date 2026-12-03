@@ -13,15 +13,14 @@ export default async function Home() {
   const projects = (await getPortfolioPosts()).slice(0, 6);
   const portrait = heroImage ?? { src: avatar, alt: `Portrait of ${author}` };
   const img = (slug: string) =>
-    projects.find((p) => p.slug === slug)?.metadata.banner ??
-    projects[0]?.metadata.banner;
+    projects.find((p) => p.slug === slug)?.metadata.banner;
 
-  // Each line of the statement shows a matching project when hovered.
+  // Lines with a matching project show it when hovered.
   const statement = [
-    { word: "LLMs,", img: img("chatapi") },
-    { word: "RAG,", img: img("lexai") },
-    { word: "ML,", img: img("maize-prices") },
-    { word: "Tooling.", img: img("indoc") },
+    { word: "Payments,", img: undefined },
+    { word: "Integrations,", img: img("chatapi") },
+    { word: "Python,", img: img("maize-prices") },
+    { word: "AI.", img: img("lexai") },
   ];
 
   return (
@@ -56,7 +55,7 @@ export default async function Home() {
         </div>
         <HeroName
           lines={[about.firstName, about.lastName]}
-          role="AI Engineer"
+          role="Backend Engineer"
           code="EST. 2020"
         />
       </section>
@@ -66,7 +65,7 @@ export default async function Home() {
         <div>
           <h2
             className="statement drift"
-            aria-label="LLMs, RAG, ML, tooling."
+            aria-label="Payments, integrations, Python, AI."
           >
             {statement.map(({ word, img }) => (
               <span key={word} aria-hidden="true">
@@ -100,9 +99,9 @@ export default async function Home() {
               </span>
             </h2>
             <p className="lede reveal">
-              AI systems built to hold up in production. Five years of
-              fintech taught me to build things that can&rsquo;t afford to
-              fail.
+              Five years of Python backend, most recently in fintech and
+              payments. In my open-source work, I&rsquo;m building AI into
+              backend systems.
             </p>
             <ProgressBarLink href="/portfolio" className="btn reveal">
               All work

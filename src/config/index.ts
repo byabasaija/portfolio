@@ -1,7 +1,7 @@
 import { Config } from "@/types/config";
 import { MdOutlineDevices, MdAttachment } from "react-icons/md";
 import { IoSchoolOutline } from "react-icons/io5";
-import { PiTrophy, PiMediumLogoBold } from "react-icons/pi";
+import { PiMediumLogoBold } from "react-icons/pi";
 import { GoalIcon } from "@primer/octicons-react";
 import {
   LuGithub,
@@ -30,29 +30,29 @@ import {
 
 const config: Config = {
   avatar: "/images/profile.jpeg",
-  title: "Pascal Byabasaija - AI Engineer",
+  title: "Pascal Byabasaija - Backend Engineer",
   description:
-    "AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+    "Backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
   author: "Pascal Byabasaija",
   keywords: [
     "Pascal Byabasaija",
-    "AI Engineer",
-    "LLM",
-    "RAG",
-    "Machine Learning",
+    "Backend Engineer",
     "Python",
-    "Go",
+    "Payments",
     "Fintech",
+    "Integrations",
+    "Django",
+    "FastAPI",
   ],
   status: "A ship in harbor is safe, but thats not what ships are built for ⛵️",
-  siteURL: "https://byabasaija.com",
+  siteURL: "https://byabasaija.vercel.app",
   openGraph: {
-    url: "https://byabasaija.com",
+    url: "https://byabasaija.vercel.app",
     type: "website",
-    siteName: "Pascal Byabasaija - AI Engineer",
-    title: "Pascal Byabasaija - AI Engineer",
+    siteName: "Pascal Byabasaija - Backend Engineer",
+    title: "Pascal Byabasaija - Backend Engineer",
     description:
-      "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+      "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     images: [
       {
         url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
@@ -124,28 +124,28 @@ const config: Config = {
     },
   ],
   homeMetaData: {
-    metadataBase: new URL("https://www.byabasaija.com"),
-    title: "Pascal Byabasaija - AI Engineer",
+    metadataBase: new URL("https://byabasaija.vercel.app"),
+    title: "Pascal Byabasaija - Backend Engineer",
     description:
-      "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+      "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     authors: [{ name: "Pascal Byabasaija" }],
     creator: "Pascal Byabasaija",
     keywords: [
       "Pascal Byabasaija",
       "byabasaija",
-      "AI Engineer",
-      "LLM applications",
-      "RAG",
-      "Machine Learning",
+      "Backend Engineer",
+      "Python",
+      "Payments",
       "Fintech",
+      "Integrations",
     ],
     openGraph: {
-      url: "https://pascalbyabasaija.vercel.app",
+      url: "https://byabasaija.vercel.app",
       type: "website",
-      siteName: "Pascal Byabasaija - AI Engineer",
-      title: "Pascal Byabasaija - AI Engineer",
+      siteName: "Pascal Byabasaija - Backend Engineer",
+      title: "Pascal Byabasaija - Backend Engineer",
       description:
-        "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+        "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
       images: [
         {
           url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
@@ -158,9 +158,9 @@ const config: Config = {
     manifest: "/manifest.json",
     twitter: {
       card: "summary_large_image",
-      title: "Pascal Byabasaija - AI Engineer",
+      title: "Pascal Byabasaija - Backend Engineer",
       description:
-        "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+        "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     
     },
     icons: {
@@ -184,10 +184,9 @@ const config: Config = {
     pronouns: "He/Him",
     githubUsername: "Byabasaija",
     introduction: `
-AI engineer building LLM applications, RAG systems and the infrastructure that keeps them reliable.
-
-Before AI, 5+ years in production backend and fintech: mobile banking for **30+ SACCOs and
-75k+ monthly transactions**. Creator of **ChatAPI**, **LexAI** and **indoc**.
+Backend engineer with 5+ years in Python, focused on fintech and payment integrations:
+mobile banking for **30+ SACCOs and 75,000+ monthly transactions**. Builds AI systems
+in open source. Creator of **ChatAPI**, **LexAI** and **indoc**.
     `,
     lifestyles: [
       
@@ -236,130 +235,80 @@ Before AI, 5+ years in production backend and fintech: mobile banking for **30+ 
   resume: {
     educations: {
       icon: IoSchoolOutline,
-      title: "Education",
+      title: "Education & certifications",
       items: [
         {
           company: "Ndejje University",
           location: "Kampala, Uganda",
           role: "Bachelor of Information Technology",
-          duration: "2020 — 2023",
-          tasksMarkdown: `
-- **Weekend program** while working full-time as a software developer.
-- **Coursework included:** C++ and PHP, Database and System Administration,
-  Operating Systems, Project Management, Communication Skills, Research Methods.
-          `,
+          duration: "2020 – 2023",
+          tasksMarkdown: "",
         },
         {
-          company: "Microverse Inc",
-          location: "Remote, San Francisco, CA",
+          company: "Microverse",
+          location: "Remote",
           role: "Full-Stack Software Development Program",
           duration: "2020",
-          tasksMarkdown: `
-- **Dedicated over 1,500 hours** to mastering full-stack web development remotely,
-  collaborating with a global community of software developers.
-- **Peer-to-peer code reviews** with over 50 different students, improving code
-  quality and collaborative learning.
-- **Developed 5+ production-ready applications** applying real-world engineering practices.
-          `,
+          tasksMarkdown: "",
         },
         {
-          company: "edX / Harvard",
+          company: "edX",
           location: "Remote",
           role: "CS50's Introduction to Computer Science",
           duration: "2022",
-          tasksMarkdown: `
-- Completed Harvard's renowned CS course covering algorithms, data structures,
-  web development, and software engineering principles.
-          `,
-        },
-      ],
-    },
-    awardLeaderships: {
-      icon: PiTrophy,
-      title: "Achievements",
-      items: [
-        {
-          company: "DMARK Mobile Company",
-          location: "Kampala, Uganda",
-          role: "Head Hunted — Senior Engineering Role",
-          duration: "2025",
-          tasksMarkdown: `
-- **Head hunted** to join one of the leading fintech companies in Uganda,
-  validating expertise in backend systems and financial infrastructure.
-          `,
-        },
-        {
-          company: "Dissimilar Media",
-          location: "Remote",
-          role: "73.6% Startup Growth",
-          duration: "2024",
-          tasksMarkdown: `
-- Drove **73.6% startup growth** through strategic platform development,
-  PayPal integration, and performance optimization of Monetize 54.
-          `,
-        },
-        {
-          company: "Mara Scientific",
-          location: "Kampala, Uganda",
-          role: "Promoted to Project Lead",
-          duration: "2023",
-          tasksMarkdown: `
-- **Early leadership recognition** — promoted to Project Lead after 2 years as developer,
-  managing a cross-functional team of 6 engineers on Mpeke HMIS.
-          `,
+          tasksMarkdown: "",
         },
       ],
     },
     professionalExperiences: {
       icon: MdOutlineDevices,
-      title: "Professional Experience",
+      title: "Professional experience",
       items: [
         {
           company: "DMARK Mobile Company",
-          location: "Onsite, Kampala, Uganda",
+          location: "Kampala, Uganda (On-site)",
           role: "Software Engineer",
           duration: "August 2025 – Present",
           tasksMarkdown: `
-- Architected and operated a **fault-tolerant mobile banking transaction system** integrating
-  with MTN Uganda and Airtel Uganda, supporting **30+ SACCOs and 75,000+ monthly transactions**.
-- Built internal **observability infrastructure** to monitor API traffic, server resources,
-  and SMS gateway health — providing operational visibility across the full transaction pipeline.
-- Engineered a **high-throughput bulk payment processing system** enabling automated mobile
-  money payouts, processing **15,000+ monthly transactions** with fault-tolerant retry mechanisms.
+- Architected and operated a **mobile banking transaction system** serving 30+ SACCOs,
+  with MTN Uganda and Airtel Uganda integrations, 75,000+ monthly transactions and
+  1,500+ USSD calls.
+- Engineered a **bulk payment system** for automated mobile money payouts (15,000+
+  monthly transactions) with idempotency, fault-tolerant retries and reconciliation.
+- Developed **internal observability** for API traffic, server resources and SMS gateway health.
+
+**Stack:** Python, Django, REST APIs, webhooks, Celery, Redis, unit testing
           `,
         },
         {
           company: "Dissimilar Media",
-          location: "Remote, Nairobi, Kenya",
-          role: "Backend Engineer",
-          duration: "May 2024 – Present",
+          location: "Nairobi, Kenya (Remote)",
+          role: "Full-Stack Software Engineer",
+          duration: "May 2024 – December 2025",
           tasksMarkdown: `
-- Drove **73.6% startup growth** by architecting Monetize 54, an African-focused digital
-  services marketplace serving 500+ users.
-- Integrated **PayPal payment gateway** with fraud detection, achieving 20% increase in
-  successful transactions and 99.8% uptime.
-- Built **real-time messaging and notifications** system using WebSockets, supporting
-  200+ concurrent connections.
-- Implemented **intelligent recommendation engine** and full-text search via Typesense,
-  increasing platform engagement by 25%.
-- Optimized cloud infrastructure by **30%** through Docker containerization and strategic cloud migration.
+- **Architected Monetize 54**, an African-focused digital services marketplace serving 500+ users.
+- **Integrated PayPal payment gateway** with fraud detection.
+- **Built real-time messaging and notifications** over WebSockets, supporting 200+
+  concurrent connections.
+
+**Stack:** Python, FastAPI, Next.js, REST APIs, webhooks
           `,
         },
         {
           company: "Mara Scientific",
-          location: "Onsite, Kampala, Uganda",
-          role: "Backend Engineer → Project Lead",
+          location: "Kampala, Uganda (On-site)",
+          role: "Full-Stack Developer, later Project Lead",
           duration: "June 2021 – May 2024",
           tasksMarkdown: `
-- **Promoted to Project Lead** for Mpeke HMIS after 2+ years as developer,
-  leading a team of 6 engineers.
-- Accelerated feature delivery by **38%** and reduced production bugs by **30%**
-  through mandatory code review, test coverage standards, and structured PR process.
-- Developed **10+ healthcare modules** using Flask, including patient management
-  and inventory systems.
-- Architected **hybrid cloud/offline solution** for remote clinics, improving
-  system accessibility by 40%.
-- Established **CI/CD pipeline** reducing deployment time from 2 hours to 15 minutes.
+- Promoted to **Project Lead** (October 2023) for Mpeke HMIS, leading 6 developers and
+  owning technical decisions.
+- Developed **10+ healthcare modules** using Flask, including patient management and
+  inventory systems.
+- Architected a **hybrid cloud/offline solution** for remote clinics.
+- Mentored 3 junior developers and established a **CI/CD pipeline** reducing deployment
+  time from 2 hours to 15 minutes.
+
+**Stack:** Python, Flask, React, REST APIs, webhooks
           `,
         },
       ],
@@ -368,7 +317,7 @@ Before AI, 5+ years in production backend and fintech: mobile banking for **30+ 
   jsonLdPerson: {
     "@context": "http://schema.org",
     "@type": "Person",
-    "@id": "https://byabasaija.com/#person",
+    "@id": "https://byabasaija.vercel.app/#person",
     givenName: "Pascal",
     familyName: "Byabasaija",
     additionalName: "",
@@ -381,10 +330,10 @@ Before AI, 5+ years in production backend and fintech: mobile banking for **30+ 
         name: "Ndejje University",
       },
     ],
-    jobTitle: "AI Engineer",
-    skills: "LLM Applications, Retrieval-Augmented Generation, Machine Learning, Backend Engineering, Payment Systems, Python, Go, FastAPI, Docker, AWS",
-    image: "https://byabasaija.com/images/profile.jpeg",
-    url: "https://byabasaija.com/",
+    jobTitle: "Backend Engineer",
+    skills: "Python, Go, Django, FastAPI, Flask, Celery, PostgreSQL, Redis, REST APIs, Webhooks, Payment Integrations, Reconciliation, Docker, GitHub Actions, AWS",
+    image: "https://byabasaija.vercel.app/images/profile.jpeg",
+    url: "https://byabasaija.vercel.app/",
     sameAs: [
       "https://www.linkedin.com/in/pascal-byabasaija/",
       "http://github.com/Byabasaija",

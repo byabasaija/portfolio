@@ -26,10 +26,12 @@ function TimelineItem({
       <div className="min-w-0">
         <h3 className="text-xl font-bold leading-snug">{role}</h3>
         <p className="text-lg text-accent">{company}</p>
-        <MarkdownRenderer
-          className="prose-body mt-3 max-w-[68ch]"
-          content={tasksMarkdown}
-        />
+        {tasksMarkdown.trim() && (
+          <MarkdownRenderer
+            className="prose-body mt-3 max-w-[68ch]"
+            content={tasksMarkdown}
+          />
+        )}
       </div>
     </li>
   );
