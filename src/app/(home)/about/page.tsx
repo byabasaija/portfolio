@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CallToAction from "@/components/site/cta";
 import HowSteps from "@/components/site/how-steps";
-import ToolsDrop from "@/components/site/tools-drop";
 import { ProgressBarLink } from "@/components/progress-bar";
 import config from "@/config";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
@@ -34,7 +33,7 @@ const services = [
 
 const steps = [
   {
-    title: "Understand",
+    title: "Learn",
     text: "Read the system and how it fails before writing code.",
   },
   {
@@ -47,7 +46,14 @@ const steps = [
   },
 ];
 
-const tools = ["Python", "Django", "FastAPI", "PostgreSQL", "Redis", "Go"];
+// From the CV's skills.
+const stack = [
+  { group: "Languages", items: "Python, Go, TypeScript" },
+  { group: "Frameworks", items: "Django, FastAPI, Flask, Celery" },
+  { group: "Data", items: "PostgreSQL, Redis, Typesense" },
+  { group: "Infrastructure", items: "Docker, GitHub Actions, Linux, Nginx, Traefik, AWS" },
+  { group: "AI", items: "Ollama, ChromaDB, RAG pipelines, LLM streaming" },
+];
 
 export default async function About() {
   const projects = await getPortfolioPosts();
@@ -129,7 +135,17 @@ export default async function About() {
 
       <HowSteps heading="How I work" steps={steps} />
 
-      <ToolsDrop tools={tools} />
+      <section className="shell section">
+        <h2 className="h2 reveal">Stack</h2>
+        <dl className="stack-list">
+          {stack.map(({ group, items }) => (
+            <div key={group} className="reveal">
+              <dt>{group}</dt>
+              <dd>{items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <CallToAction />
     </>

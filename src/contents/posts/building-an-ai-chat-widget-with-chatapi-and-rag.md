@@ -14,6 +14,9 @@ alt: "Building an AI Chat Widget with ChatAPI and BM25 RAG"
 mathjax: false
 ---
 
+> [!NOTE]
+> I've since retired the chat widget from this site to keep it simple. This post still describes how it was built, and ChatAPI itself lives on at [github.com/byabasaija/chatapi](https://github.com/byabasaija/chatapi).
+
 Portfolio websites are static by nature. They present work, but they don't answer questions. I wanted to change that — not by putting a generic chatbot on the page, but by building something that genuinely knows about my work and can hand off to me directly when it can't help.
 
 This post covers the technical decisions behind that build: how the retrieval pipeline works, why BM25 was the right algorithm, and how ChatAPI's webhook model ties it all together.
