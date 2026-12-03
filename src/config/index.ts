@@ -34,6 +34,8 @@ const config: Config = {
   description:
     "Backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
   author: "Pascal Byabasaija",
+  // Shown under your name on the home page and on the link-preview card.
+  role: "Backend Engineer",
   keywords: [
     "Pascal Byabasaija",
     "Backend Engineer",
@@ -55,10 +57,10 @@ const config: Config = {
       "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     images: [
       {
-        url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
+        url: "https://byabasaija.vercel.app/og",
         width: 1200,
         height: 630,
-        alt: "Pascal Byabasaija - Cover Image",
+        alt: "Pascal Byabasaija, Backend Engineer",
       },
     ],
   },
@@ -148,10 +150,10 @@ const config: Config = {
         "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
       images: [
         {
-          url: "https://unsplash.com/photos/black-remote-control-on-red-table-6sAl6aQ4OWI",
+          url: "https://byabasaija.vercel.app/og",
           width: 1200,
           height: 630,
-          alt: "Pascal Byabasaija - Byabasaija Cover Image",
+          alt: "Pascal Byabasaija, Backend Engineer",
         },
       ],
     },
@@ -161,7 +163,7 @@ const config: Config = {
       title: "Pascal Byabasaija - Backend Engineer",
       description:
         "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
-    
+      images: ["https://byabasaija.vercel.app/og"],
     },
     icons: {
       icon: "/favicon.ico",

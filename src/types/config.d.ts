@@ -34,6 +34,7 @@ export type Config = {
   title: string;
   description: string;
   author: string;
+  role: string;
   keywords: string[];
   status: string;
   siteURL: string;
