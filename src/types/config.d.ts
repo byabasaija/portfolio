@@ -57,5 +57,4 @@ export type Config = {
   resume: Resume;
   jsonLdPerson: Person;
   giscusConfig: GiscusProps;
-  googleAnalyticId: string;
 };

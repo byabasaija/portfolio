@@ -382,7 +382,6 @@ in open source. Creator of **ChatAPI**, **LexAI** and **indoc**.
     lang: "en",
     loading: "lazy",
   },
-  googleAnalyticId: process.env.NEXT_PUBLIC_GA_ID || "",
 };
 
 export default config;
