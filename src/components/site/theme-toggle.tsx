@@ -10,10 +10,10 @@ import {
 
 const LABELS: Record<Theme, string> = {
   light: "Light",
-  oxblood: "Oxblood",
+  dark: "Dark",
 };
 
-/** Light / Oxblood. On phones only the current one shows; tapping it switches. */
+/** Light / Dark. On phones only the current one shows; tapping it switches. */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
 
