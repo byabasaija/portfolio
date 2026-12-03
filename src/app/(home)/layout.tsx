@@ -50,17 +50,6 @@ function HomeLayout({ children }: { readonly children: React.ReactNode }) {
       </head>
       <WebVitals gaId={googleAnalyticId} />
       <body id="top">
-        {/* First-visit loader. Words are drawn by CSS from data attributes so
-            they never show up as page text or in link previews. */}
-        <div className="loader" aria-hidden="true">
-          <div className="bar">
-            <div className="fill" />
-          </div>
-          <div className="loader-label">
-            <span className="ld-txt" data-t="Loading…" />
-            <span className="count" data-n="0" />
-          </div>
-        </div>
         <ProgressBar className="fixed top-0 z-[60] h-[2px] bg-ink">
           <Header name={author} navigationLinks={navigationLinks} />
           <main>{children}</main>

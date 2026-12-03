@@ -1,6 +1,6 @@
 import CallToAction from "@/components/site/cta";
-import WorkList from "@/components/site/work-list";
-import { projectMeta } from "@/components/site/project-list";
+import PageHeader from "@/components/page-header";
+import ProjectList from "@/components/site/project-list";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
 import config from "@/config";
 
@@ -8,7 +8,8 @@ const { title } = config;
 
 export const metadata = {
   title: `Work | ${title}`,
-  description: "Open-source projects by Pascal Byabasaija: backend, developer tooling and AI.",
+  description:
+    "Open-source projects by Pascal Byabasaija: backend, developer tooling and AI.",
 };
 
 export default async function Portfolio() {
@@ -16,15 +17,13 @@ export default async function Portfolio() {
 
   return (
     <>
-      <WorkList
-        title="My work"
-        items={projects.map((p) => ({
-          href: `/portfolio/${p.slug}`,
-          title: p.metadata.title,
-          meta: projectMeta(p),
-          img: p.metadata.banner,
-        }))}
-      />
+      <div className="shell pb-[clamp(72px,9vw,140px)]">
+        <PageHeader
+          header="Work"
+          intro="Open-source projects, each with a write-up of how it works."
+        />
+        <ProjectList projects={projects} />
+      </div>
       <CallToAction />
     </>
   );

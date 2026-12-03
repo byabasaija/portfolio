@@ -2,15 +2,21 @@ import Image from "next/image";
 import CallToAction from "@/components/site/cta";
 import HeroName from "@/components/site/hero-name";
 import HoverStage from "@/components/site/hover-stage";
+import PostList from "@/components/site/post-list";
 import ProjectList from "@/components/site/project-list";
 import { ProgressBarLink } from "@/components/progress-bar";
 import config from "@/config";
+import { getBlogPosts } from "@/lib/db/v1/post";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
 
 const { about, avatar, author, heroImage, role } = config;
 
 export default async function Home() {
-  const projects = (await getPortfolioPosts()).slice(0, 6);
+  const [allProjects, posts] = await Promise.all([
+    getPortfolioPosts(),
+    getBlogPosts(),
+  ]);
+  const projects = allProjects.slice(0, 6);
   const portrait = heroImage ?? { src: avatar, alt: `Portrait of ${author}` };
   const img = (slug: string) =>
     projects.find((p) => p.slug === slug)?.metadata.banner;
@@ -109,6 +115,21 @@ export default async function Home() {
           </div>
           <ProjectList projects={projects} onPanel />
         </div>
+      </section>
+
+      {/* 4. Writing: the clearest evidence of how I think about systems */}
+      <section className="shell section">
+        <div className="mb-[clamp(28px,3vw,48px)] flex flex-wrap items-end justify-between gap-6">
+          <h2 className="featured-title lines" aria-label="Writing">
+            <span className="ln" aria-hidden="true">
+              <span>Writing</span>
+            </span>
+          </h2>
+          <ProgressBarLink href="/post" className="btn ghost reveal">
+            All posts
+          </ProgressBarLink>
+        </div>
+        <PostList posts={posts.slice(0, 3)} />
       </section>
 
       <CallToAction />
