@@ -28,8 +28,8 @@ export async function generateMetadata({
     banner,
   } = post.metadata;
   let ogImage = banner
-    ? `https://byabasaija.com${banner}`
-    : `https://byabasaija.com/og?title=${title}`;
+    ? `https://byabasaija.vercel.app${banner}`
+    : `https://byabasaija.vercel.app/og?title=${title}`;
 
   return {
     title,
@@ -40,7 +40,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `https://byabasaija.com/post/${post.slug}`,
+      url: `https://byabasaija.vercel.app/post/${post.slug}`,
       locale: "en_US",
       images: [
         {
@@ -66,7 +66,7 @@ export default async function Post(props: { params: tParams }) {
     notFound();
   }
 
-  const shareUrl = `https://www.byabasaija.com/post/${post.slug}`;
+  const shareUrl = `https://byabasaija.vercel.app/post/${post.slug}`;
   const shareText = `Check out this post:`;
 
   return (

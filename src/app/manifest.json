@@ -1,5 +1,5 @@
 {
-    "name": "Pascal Byabasaija - AI Engineer",
+    "name": "Pascal Byabasaija - Backend Engineer",
     "short_name": "pascalbyabasaija",
     "categories": [
         "portfolio",
@@ -7,7 +7,7 @@
         "personal",
         "web development"
     ],
-    "description": "I'm Pascal Byabasaija, an AI engineer with 5+ years in production backend and fintech. I build LLM applications, RAG systems and the infrastructure that keeps them reliable.",
+    "description": "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     "start_url": "/",
     "display": "standalone",
     "lang": "en-US",

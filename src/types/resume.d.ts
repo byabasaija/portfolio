@@ -2,7 +2,6 @@ import type { VCardIconType } from "@/types/config";
 
 export type Resume = {
   educations: Education;
-  awardLeaderships: AwardLeaderships;
   // teachingExperiences: TeachingExperience;
   professionalExperiences: ProfessionalExperience;
 };
@@ -30,17 +29,6 @@ export type Education = {
   }[];
 };
 
-export type AwardLeaderships = {
-  icon: VCardIconType;
-  title: string;
-  items: {
-    company: string;
-    location: string;
-    role: string;
-    duration: string;
-    tasksMarkdown: string;
-  }[];
-};
 
 export type TeachingExperience = {
   icon: VCardIconType;

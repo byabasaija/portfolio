@@ -6,12 +6,7 @@ import config from "@/config";
 import DownloadCV from "@/components/resume/download-cv";
 
 const { title, resume } = config;
-const {
-  professionalExperiences,
-  educations,
-  awardLeaderships,
-  // teachingExperiences,
-} = resume;
+const { professionalExperiences, educations } = resume;
 
 export const metadata: Metadata = {
   title: `Resume | ${title}`,
@@ -24,8 +19,6 @@ export default function Resume() {
       <DownloadCV />
       <TimeLine data={professionalExperiences} />
       <TimeLine data={educations} />
-      <TimeLine data={awardLeaderships} />
-      {/* <TimeLine data={teachingExperiences} /> */}
     </div>
   );
 }

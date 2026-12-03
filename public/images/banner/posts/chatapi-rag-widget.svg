@@ -108,5 +108,5 @@
 
   <!-- Footer -->
   <line x1="80" y1="560" x2="1120" y2="560" stroke="#ffffff08" stroke-width="1"/>
-  <text x="600" y="590" text-anchor="middle" fill="#444" font-size="12">byabasaija.com</text>
+  <text x="600" y="590" text-anchor="middle" fill="#444" font-size="12">byabasaija.vercel.app</text>
 </svg>

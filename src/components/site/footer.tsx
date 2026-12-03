@@ -42,7 +42,7 @@ export default async function Footer() {
         <div className="foot-grid">
           <div>
             <p className="foot-line">
-              AI engineer in Kampala.
+              Backend engineer in Kampala.
             </p>
             <a className="foot-mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
