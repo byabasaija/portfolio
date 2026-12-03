@@ -35,7 +35,7 @@ export default async function ProjectList({
         <li
           key={project.slug}
           className="row-wrap"
-          style={{ "--d": `${index * 110}ms` } as React.CSSProperties}
+          style={{ "--d": `${index * 60}ms` } as React.CSSProperties}
         >
           <span className="row-num" aria-hidden="true">
             <span>{String(index + 1).padStart(2, "0")}</span>

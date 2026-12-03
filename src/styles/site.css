@@ -83,12 +83,12 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before { transition: back
 
 /* portrait reveal: five shutters lift one after another, photo settles from a zoom */
 .shutter { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
-.shutter i { background: var(--bg); transform-origin: top; transition: transform 1.1s cubic-bezier(.77,0,.18,1); }
-.shutter i:nth-child(2) { transition-delay: .08s; } .shutter i:nth-child(3) { transition-delay: .16s; }
-.shutter i:nth-child(4) { transition-delay: .24s; } .shutter i:nth-child(5) { transition-delay: .32s; }
+.shutter i { background: var(--bg); transform-origin: top; transition: transform .75s cubic-bezier(.77,0,.18,1); }
+.shutter i:nth-child(2) { transition-delay: .05s; } .shutter i:nth-child(3) { transition-delay: .1s; }
+.shutter i:nth-child(4) { transition-delay: .15s; } .shutter i:nth-child(5) { transition-delay: .2s; }
 .js.ready .shutter i { transform: scaleY(0); }
 html:not(.js) .shutter { display: none; }
-.js .hero-split .portrait img { transform: scale(1.22); transition: transform 2.6s cubic-bezier(.2,.7,.2,1) .1s; }
+.js .hero-split .portrait img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
 .js.ready .hero-split .portrait img { transform: scale(1); }
 
 /* ---------- HOME 2: statement ---------- */
@@ -101,15 +101,15 @@ html:not(.js) .shutter { display: none; }
 .statement-page .actions { justify-content: center; margin-top: clamp(28px, 3vw, 44px); }
 .drift { position: relative; z-index: 2; }
 .drift > span { display: block; }
-.js .drift > span { opacity: 0; transform: translateX(-38vw); transition: transform 1.25s cubic-bezier(.16,1,.3,1), opacity .9s ease; }
+.js .drift > span { opacity: 0; transform: translateX(-38vw); transition: transform .8s cubic-bezier(.16,1,.3,1), opacity .5s ease; }
 .js .drift > span:nth-child(even) { transform: translateX(38vw); }
-.js .drift > span:nth-child(2) { transition-delay: .1s; } .js .drift > span:nth-child(3) { transition-delay: .2s; } .js .drift > span:nth-child(4) { transition-delay: .3s; }
+.js .drift > span:nth-child(2) { transition-delay: .06s; } .js .drift > span:nth-child(3) { transition-delay: .12s; } .js .drift > span:nth-child(4) { transition-delay: .18s; }
 .js .in .drift > span { opacity: 1; transform: none; }
 /* hovered word becomes an outline, the others step back */
 .drift .dw { display: inline-block; cursor: default; color: var(--ink); -webkit-text-stroke: 1.5px transparent; transition: color .35s ease, -webkit-text-stroke-color .35s ease, opacity .35s ease, transform .5s var(--ease); }
 .drift:hover .dw { opacity: .22; }
 .drift .dw:hover { opacity: 1; color: transparent; -webkit-text-stroke-color: var(--ink); transform: skewX(-8deg); }
-.js .statement-page .actions { opacity: 0; transform: translateY(16px); transition: opacity .7s ease .75s, transform .8s var(--ease) .75s; }
+.js .statement-page .actions { opacity: 0; transform: translateY(12px); transition: opacity .4s ease .4s, transform .5s var(--ease) .4s; }
 .js .statement-page.in .actions { opacity: 1; transform: none; }
 
 /* image that follows the cursor over a hovered word or project name */
@@ -150,9 +150,9 @@ html:not(.js) .shutter { display: none; }
 .row-wrap:hover .row-arrow span { animation: arrowpass .55s var(--ease); }
 @keyframes arrowpass { 0% { transform: translateX(0); } 45% { transform: translateX(160%); } 46% { transform: translateX(-160%); } 100% { transform: translateX(0); } }
 /* entrance: number rises from a mask, card wipes open left to right, photo settles */
-.js .row-wrap .row-num span { transform: translateY(105%); transition: transform 1s var(--ease) var(--d, 0ms); }
-.js .row-wrap .row { clip-path: inset(0 100% 0 0 round 18px); transition: clip-path 1.1s cubic-bezier(.77,0,.18,1) var(--d, 0ms), transform .5s var(--ease), box-shadow .5s var(--ease); }
-.js .row-wrap .thumb img { transform: scale(1.3); transition: transform 1.6s var(--ease) var(--d, 0ms); }
+.js .row-wrap .row-num span { transform: translateY(105%); transition: transform .6s var(--ease) var(--d, 0ms); }
+.js .row-wrap .row { clip-path: inset(0 100% 0 0 round 18px); transition: clip-path .65s cubic-bezier(.77,0,.18,1) var(--d, 0ms), transform .5s var(--ease), box-shadow .5s var(--ease); }
+.js .row-wrap .thumb img { transform: scale(1.15); transition: transform 1s var(--ease) var(--d, 0ms); }
 .js .row-wrap.in .row-num span { transform: none; }
 .js .row-wrap.in .row { clip-path: inset(0 0 0 0 round 18px); }
 .js .row-wrap.in .thumb img { transform: none; transition: transform .9s var(--ease); }
@@ -215,7 +215,7 @@ html:not(.js) .shutter { display: none; }
 .svc { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 2vw, 32px); align-items: start; }
 .svc-num { display: block; overflow: hidden; min-width: 1.2em; font-weight: 300; font-size: clamp(54px, 5.6vw, 104px); line-height: .82; letter-spacing: -.05em; color: var(--ink); }
 .svc-num span { display: block; transition: transform .45s var(--ease); }
-.js .svc .svc-num span { transform: translateY(105%); transition: transform 1s var(--ease) .1s; }
+.js .svc .svc-num span { transform: translateY(105%); transition: transform .6s var(--ease); }
 .js .svc.in .svc-num span { transform: none; }
 .js .svc.in:hover .svc-num span { transform: translateY(-8%); transition-delay: 0s; }
 .svc-title { font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; font-size: clamp(28px, 3.1vw, 54px); line-height: .9; margin: 0 0 8px; transition: transform .45s var(--ease); }
@@ -233,14 +233,14 @@ html:not(.js) .shutter { display: none; }
 /* the chevron overlaps the end of the line so the tip and the line meet exactly */
 .step-arrow .head { display: flex; color: var(--ink); margin-left: -9px; }
 .step-arrow .head svg { display: block; }
-.js .how .step-card { opacity: 0; transform: translateY(28px) scale(.97); transition: opacity .6s ease, transform .8s var(--ease), background .6s ease, box-shadow .6s ease; }
+.js .how .step-card { opacity: 0; transform: translateY(20px) scale(.98); transition: opacity .35s ease, transform .45s var(--ease), background .6s ease, box-shadow .6s ease; }
 .js .how .step-arrow .line { transform: scaleX(0); transition: transform .45s cubic-bezier(.65,0,.35,1); }
 .js .how .step-arrow .head { opacity: 0; transform: translateX(-12px); transition: opacity .25s ease, transform .35s var(--ease); }
 .js .how.in .step-card, .js .how.in .step-arrow .line, .js .how.in .step-arrow .head { opacity: 1; transform: none; }
-.js .how.in .step-flow > :nth-child(2) .line { transition-delay: .55s; } .js .how.in .step-flow > :nth-child(2) .head { transition-delay: .95s; }
-.js .how.in .step-flow > :nth-child(3) { transition-delay: 1.05s; }
-.js .how.in .step-flow > :nth-child(4) .line { transition-delay: 1.6s; } .js .how.in .step-flow > :nth-child(4) .head { transition-delay: 2s; }
-.js .how.in .step-flow > :nth-child(5) { transition-delay: 2.1s; }
+.js .how.in .step-flow > :nth-child(2) .line { transition-delay: .25s; } .js .how.in .step-flow > :nth-child(2) .head { transition-delay: .45s; }
+.js .how.in .step-flow > :nth-child(3) { transition-delay: .5s; }
+.js .how.in .step-flow > :nth-child(4) .line { transition-delay: .75s; } .js .how.in .step-flow > :nth-child(4) .head { transition-delay: .95s; }
+.js .how.in .step-flow > :nth-child(5) { transition-delay: 1s; }
 /* after the sequence a spotlight travels card to card on a loop */
 .how.done .step-flow > *, .how.done .step-arrow .line, .how.done .step-arrow .head { transition-delay: 0s !important; }
 .js .how.in .step-card.active { background: var(--step-active); transform: translateY(-12px); box-shadow: 0 22px 44px rgba(0,0,0,.18); }
@@ -272,14 +272,14 @@ html:not(.js) .shutter { display: none; }
 .back:hover { color: var(--ink); }
 
 /* ---------- motion: gentle ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .4s ease var(--d, 0ms), transform .5s var(--ease) var(--d, 0ms); }
 .js .reveal.in { opacity: 1; transform: none; }
 .lines .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-.js .lines .ln > span { display: block; transform: translateY(104%); transition: transform 1s var(--ease); }
+.js .lines .ln > span { display: block; transform: translateY(104%); transition: transform .6s var(--ease); }
 .js .lines.in .ln > span { transform: none; }
-.js .lines.in .ln:nth-child(2) > span { transition-delay: .08s; }
-.js .lines.in .ln:nth-child(3) > span { transition-delay: .16s; }
-.js .lines.in .ln:nth-child(4) > span { transition-delay: .24s; }
+.js .lines.in .ln:nth-child(2) > span { transition-delay: .05s; }
+.js .lines.in .ln:nth-child(3) > span { transition-delay: .1s; }
+.js .lines.in .ln:nth-child(4) > span { transition-delay: .15s; }
 
 /* ---------- micro text: medium size everywhere ---------- */
 .mono, .btn, .nav a, .theme-toggle, .back, .row-sub, .foot-base, .ct-k { font-size: clamp(15px, 1.05vw, 17px) !important; }

@@ -20,7 +20,7 @@ export default function HowSteps({ heading, steps }: { heading: string; steps: S
 
   useEffect(() => {
     if (!seen) return;
-    const t = window.setTimeout(() => setDone(true), 2700);
+    const t = window.setTimeout(() => setDone(true), 1300);
     return () => clearTimeout(t);
   }, [seen]);
 

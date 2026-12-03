@@ -7,7 +7,7 @@ export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** True once the element has been on screen (never resets). */
-export function useSeenOnce(ref: RefObject<Element | null>, threshold = 0.35) {
+export function useSeenOnce(ref: RefObject<Element | null>, threshold = 0.15) {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;

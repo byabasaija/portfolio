@@ -66,7 +66,7 @@ export default function SiteMotion() {
       return io;
     };
     const soft = observer({ rootMargin: "0px 0px -8% 0px", threshold: 0.01 });
-    const firm = observer({ threshold: 0.35 });
+    const firm = observer({ threshold: 0.15 });
 
     const scan = () => {
       const watch = (sel: string, io: IntersectionObserver) =>

@@ -8,6 +8,13 @@ import { yearRange } from "@/lib/dates";
 
 type tParams = Promise<{ slug: string }>;
 
+/** Build every project at deploy time; unknown slugs are a 404. */
+export async function generateStaticParams() {
+  const posts = await getPortfolioPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {
