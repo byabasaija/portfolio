@@ -55,14 +55,14 @@ export default function HeroName({
         const upto = ci + 1;
         setTyped((t) => t.map((s, k) => (k === line ? lines[line].slice(0, upto) : s)));
         ci += 1;
-        timer = window.setTimeout(step, 70 + Math.random() * 60); // human-ish rhythm
+        timer = window.setTimeout(step, 40 + Math.random() * 30); // human-ish rhythm
       } else {
         li += 1;
         ci = 0;
-        timer = window.setTimeout(step, li < lines.length ? 260 : 120);
+        timer = window.setTimeout(step, li < lines.length ? 140 : 80);
       }
     };
-    timer = window.setTimeout(step, introDelay() + 700); // as the shutters lift
+    timer = window.setTimeout(step, introDelay() + 150); // as the shutters lift
     return () => clearTimeout(timer);
   }, [lines]);
 

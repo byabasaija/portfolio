@@ -10,7 +10,7 @@ export default function TypedTitle({
   text: string;
   className: string;
 }) {
-  const { shown, armed, typing } = useTyped(text, 0, [60, 50]);
+  const { shown, armed, typing } = useTyped(text, 0, [30, 25]);
   return (
     <h1 className={`${className}${armed ? " armed" : ""}`} aria-label={text}>
       <span className="wt" aria-hidden="true">

@@ -25,7 +25,7 @@ function MarkdownImage({ src, alt }: MarkdownImageProps) {
           src={src}
           alt={alt ?? "Image"}
           fill
-          priority={true}
+          sizes="(max-width: 800px) 100vw, 760px"
           onLoad={(e) => {
             const target = e.target as HTMLImageElement;
             setAspectRatio(target.naturalWidth / target.naturalHeight);

@@ -10,6 +10,13 @@ import { LuFacebook, LuTwitter } from "react-icons/lu";
 
 type tParams = Promise<{ slug: string }>;
 
+/** Build every post at deploy time; unknown slugs are a 404. */
+export async function generateStaticParams() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {
