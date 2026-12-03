@@ -230,8 +230,9 @@ html:not(.js) .shutter { display: none; }
 .step-card p { margin: 0; color: rgba(255,255,255,.75); font-size: 16px; line-height: 1.45; }
 .step-arrow { display: flex; align-items: center; width: clamp(36px, 4.6vw, 76px); }
 .step-arrow .line { flex: 1; height: 1.5px; background: var(--ink); transform-origin: left; }
-.step-arrow .head { font-size: 24px; line-height: 1; margin-left: -6px; }
-.step-arrow .head i { font-style: normal; }
+/* the chevron overlaps the end of the line so the tip and the line meet exactly */
+.step-arrow .head { display: flex; color: var(--ink); margin-left: -9px; }
+.step-arrow .head svg { display: block; }
 .js .how .step-card { opacity: 0; transform: translateY(28px) scale(.97); transition: opacity .6s ease, transform .8s var(--ease), background .6s ease, box-shadow .6s ease; }
 .js .how .step-arrow .line { transform: scaleX(0); transition: transform .45s cubic-bezier(.65,0,.35,1); }
 .js .how .step-arrow .head { opacity: 0; transform: translateX(-12px); transition: opacity .25s ease, transform .35s var(--ease); }
@@ -311,8 +312,8 @@ html:not(.js) .shutter { display: none; }
   .step-arrow { width: auto; height: 46px; justify-content: center; flex-direction: column; }
   .step-arrow .line { width: 1.5px; height: auto; flex: 1; transform-origin: top; }
   .js .how .step-arrow .line { transform: scaleY(0); }
-  .step-arrow .head { margin: -6px 0 0; }
-  .step-arrow .head i { display: inline-block; transform: rotate(90deg); }
+  .step-arrow .head { margin: -9px 0 0; justify-content: center; }
+  .step-arrow .head svg { transform: rotate(90deg); }
   .js .how .step-arrow .head { transform: translateY(-10px); }
   @keyframes arrowpulsey { 0% { transform: translateY(0); } 50% { transform: translateY(9px); } 100% { transform: translateY(0); } }
   .how.done .step-arrow.active .head { animation-name: arrowpulsey; }
