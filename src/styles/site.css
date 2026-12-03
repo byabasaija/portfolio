@@ -224,7 +224,7 @@ html:not(.js) .shutter { display: none; }
 
 /* ABOUT: how I work (dark step cards joined by arrows, played in sequence) */
 .step-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: clamp(8px, 1.2vw, 18px); }
-.step-card { background: var(--deep); color: #f2f2f0; border-radius: 18px; padding: clamp(24px, 2.6vw, 40px); min-height: clamp(300px, 27vw, 400px); display: flex; flex-direction: column; transition: background .6s ease, transform .6s var(--ease), box-shadow .6s ease; }
+.step-card { background: var(--step-idle); color: #f2f2f0; border-radius: 18px; padding: clamp(24px, 2.6vw, 40px); min-height: clamp(300px, 27vw, 400px); display: flex; flex-direction: column; transition: background .6s ease, transform .6s var(--ease), box-shadow .6s ease; }
 .step-card .mono { color: rgba(255,255,255,.55); }
 .step-card h3 { font-weight: 700; text-transform: uppercase; letter-spacing: -.045em; font-size: clamp(40px, 3.8vw, 68px); line-height: .9; margin: auto 0 18px; transition: transform .6s var(--ease); }
 .step-card p { margin: 0; color: rgba(255,255,255,.75); font-size: 16px; line-height: 1.45; }

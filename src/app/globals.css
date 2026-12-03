@@ -17,9 +17,10 @@ html[data-theme="light"] {
   --c-faint: 117 117 117;
   --c-on-ink: 255 255 255;
   --c-accent: 65 65 65;
-  --c-band: 65 65 65;
-  --c-band-ink: 255 255 255;
-  --c-band-muted: 170 170 170;
+  /* closing section + footer: an Oxblood accent */
+  --c-band: 74 20 24;
+  --c-band-ink: 243 233 220;
+  --c-band-muted: 167 137 132;
   --step-idle: #4a4a4a;
   --step-active: #1e1e1e;
   --tool-grey: #d9d9d6;
