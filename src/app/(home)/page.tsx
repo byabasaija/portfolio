@@ -7,7 +7,7 @@ import { ProgressBarLink } from "@/components/progress-bar";
 import config from "@/config";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
 
-const { about, avatar, author, heroImage } = config;
+const { about, avatar, author, heroImage, role } = config;
 
 export default async function Home() {
   const projects = (await getPortfolioPosts()).slice(0, 6);
@@ -55,7 +55,7 @@ export default async function Home() {
         </div>
         <HeroName
           lines={[about.firstName, about.lastName]}
-          role="Backend Engineer"
+          role={role}
           code="EST. 2020"
         />
       </section>

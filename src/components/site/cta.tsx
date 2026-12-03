@@ -3,7 +3,7 @@ import { EMAIL } from "@/lib/constants";
 
 /** Dark closing section that runs into the footer, like a back cover. */
 export default function CallToAction({
-  heading = "Have something to build?",
+  heading = "Hiring a backend engineer?",
 }: {
   heading?: string;
 }) {
@@ -13,7 +13,7 @@ export default function CallToAction({
         <h2 className="statement reveal">{heading}</h2>
         <div className="actions reveal">
           <ProgressBarLink href="/contact" className="btn">
-            Start a project
+            Get in touch
           </ProgressBarLink>
           <a href={`mailto:${EMAIL}`} className="btn ghost">
             Email me

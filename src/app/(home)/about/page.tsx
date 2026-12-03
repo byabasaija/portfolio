@@ -28,22 +28,22 @@ const services = [
   },
   {
     title: "AI systems",
-    text: "RAG and LLM features built on a solid backend.",
+    text: "RAG and LLM streaming, in my open-source work.",
   },
 ];
 
 const steps = [
   {
-    title: "Talk",
-    text: "What you're building and what's breaking.",
+    title: "Understand",
+    text: "Read the system and how it fails before writing code.",
   },
   {
-    title: "Plan",
-    text: "A short written design, agreed before any code.",
+    title: "Design",
+    text: "A short written design, reviewed before building.",
   },
   {
-    title: "Build",
-    text: "Small, tested releases you can see working.",
+    title: "Ship",
+    text: "Small, tested releases, monitored in production.",
   },
 ];
 
@@ -127,11 +127,11 @@ export default async function About() {
         </ul>
       </section>
 
-      <HowSteps heading="How we work together" steps={steps} />
+      <HowSteps heading="How I work" steps={steps} />
 
       <ToolsDrop tools={tools} />
 
-      <CallToAction heading="Let’s build something." />
+      <CallToAction />
     </>
   );
 }
