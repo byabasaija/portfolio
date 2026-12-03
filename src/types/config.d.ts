@@ -23,6 +23,15 @@ export type Contact = {
   link?: string;
 };
 
+export type Contribution = {
+  name: string;
+  /** GitHub "owner/name". */
+  repo: string;
+  language: string;
+  description: string;
+  pullRequests: { number: number; title: string; summary: string }[];
+};
+
 export type HeroImage = {
   src: string;
   alt: string;
@@ -40,6 +49,7 @@ export type Config = {
   siteURL: string;
   openGraph: OpenGraph;
   navigationLinks: NavigationLink[];
+  contributions: Contribution[];
   contacts: Contact[];
   socialLinks: SocialLink[];
   homeMetaData: Metadata;

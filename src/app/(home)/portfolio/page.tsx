@@ -1,4 +1,5 @@
 import CallToAction from "@/components/site/cta";
+import Contributions from "@/components/site/contributions";
 import PageHeader from "@/components/page-header";
 import ProjectList from "@/components/site/project-list";
 import { getPortfolioPosts } from "@/lib/db/v1/portfolio";
@@ -17,13 +18,14 @@ export default async function Portfolio() {
 
   return (
     <>
-      <div className="shell pb-[clamp(72px,9vw,140px)]">
+      <div className="shell">
         <PageHeader
           header="Work"
           intro="Open-source projects, each with a write-up of how it works."
         />
         <ProjectList projects={projects} />
       </div>
+      <Contributions />
       <CallToAction />
     </>
   );

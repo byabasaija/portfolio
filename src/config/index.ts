@@ -73,6 +73,30 @@ const config: Config = {
     { path: "/post", label: "Writing" },
     { path: "/contact", label: "Contact" },
   ],
+  // Merged pull requests to other people's open-source projects (Work page).
+  contributions: [
+    {
+      name: "grit",
+      repo: "MUKE-coder/grit",
+      language: "Go",
+      description:
+        "A Go and React framework that scaffolds a production-ready monorepo with auth, jobs, storage and an audit log.",
+      pullRequests: [
+        {
+          number: 310,
+          title: "Per-resource data retention",
+          summary:
+            "Adds --retain to grit generate resource: rows older than the window are deleted every night, along with the files they point to.",
+        },
+        {
+          number: 312,
+          title: "Retention in the admin and grit doctor",
+          summary:
+            "The admin shows each resource's retention window, and grit doctor warns when user-owned data has none.",
+        },
+      ],
+    },
+  ],
   contacts: [
     {
       icon: LuMapPin,

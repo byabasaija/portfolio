@@ -87,6 +87,9 @@ export default async function About() {
               Contact me
             </ProgressBarLink>
           </div>
+          <ProgressBarLink href="/now" className="text-link mono reveal mt-7 self-start">
+            What I&rsquo;m doing now &rarr;
+          </ProgressBarLink>
         </div>
         <div className="pins" aria-label="Projects">
           {columns.map((col, c) => (
