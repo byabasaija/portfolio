@@ -1,17 +1,21 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
-import { THEMES, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import {
+  DEFAULT_THEME,
+  THEMES,
+  THEME_STORAGE_KEY,
+  type Theme,
+} from "@/lib/theme";
 
 const LABELS: Record<Theme, string> = {
   light: "Light",
-  dark: "Dark",
   oxblood: "Oxblood",
 };
 
-/** Light / Dark / Oxblood. On phones only the current one shows; tapping it moves to the next. */
+/** Light / Oxblood. On phones only the current one shows; tapping it switches. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme as Theme;
