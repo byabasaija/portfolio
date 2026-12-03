@@ -58,5 +58,4 @@ export type Config = {
   jsonLdPerson: Person;
   giscusConfig: GiscusProps;
   googleAnalyticId: string;
-  googleTagManagerId: string;
 };

@@ -383,7 +383,6 @@ in open source. Creator of **ChatAPI**, **LexAI** and **indoc**.
     loading: "lazy",
   },
   googleAnalyticId: process.env.NEXT_PUBLIC_GA_ID || "",
-  googleTagManagerId: process.env.NEXT_PUBLIC_GTM_ID || "",
 };
 
 export default config;
