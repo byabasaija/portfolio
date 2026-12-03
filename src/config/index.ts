@@ -30,16 +30,17 @@ import {
 
 const config: Config = {
   avatar: "/images/profile.jpeg",
-  title: "Pascal Byabasaija - Backend Engineer",
+  title: "Pascal Byabasaija - Backend Engineer · Python & AI",
   description:
     "Backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
   author: "Pascal Byabasaija",
   // Shown under your name on the home page and on the link-preview card.
-  role: "Backend Engineer",
+  role: "Backend Engineer · Python & AI",
   keywords: [
     "Pascal Byabasaija",
     "Backend Engineer",
     "Python",
+    "AI",
     "Payments",
     "Fintech",
     "Integrations",
@@ -51,8 +52,8 @@ const config: Config = {
   openGraph: {
     url: "https://byabasaija.vercel.app",
     type: "website",
-    siteName: "Pascal Byabasaija - Backend Engineer",
-    title: "Pascal Byabasaija - Backend Engineer",
+    siteName: "Pascal Byabasaija - Backend Engineer · Python & AI",
+    title: "Pascal Byabasaija - Backend Engineer · Python & AI",
     description:
       "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     images: [
@@ -60,7 +61,7 @@ const config: Config = {
         url: "https://byabasaija.vercel.app/og",
         width: 1200,
         height: 630,
-        alt: "Pascal Byabasaija, Backend Engineer",
+        alt: "Pascal Byabasaija, Backend Engineer · Python & AI",
       },
     ],
   },
@@ -127,7 +128,7 @@ const config: Config = {
   ],
   homeMetaData: {
     metadataBase: new URL("https://byabasaija.vercel.app"),
-    title: "Pascal Byabasaija - Backend Engineer",
+    title: "Pascal Byabasaija - Backend Engineer · Python & AI",
     description:
       "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
     authors: [{ name: "Pascal Byabasaija" }],
@@ -137,6 +138,7 @@ const config: Config = {
       "byabasaija",
       "Backend Engineer",
       "Python",
+      "AI",
       "Payments",
       "Fintech",
       "Integrations",
@@ -144,8 +146,8 @@ const config: Config = {
     openGraph: {
       url: "https://byabasaija.vercel.app",
       type: "website",
-      siteName: "Pascal Byabasaija - Backend Engineer",
-      title: "Pascal Byabasaija - Backend Engineer",
+      siteName: "Pascal Byabasaija - Backend Engineer · Python & AI",
+      title: "Pascal Byabasaija - Backend Engineer · Python & AI",
       description:
         "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
       images: [
@@ -153,14 +155,14 @@ const config: Config = {
           url: "https://byabasaija.vercel.app/og",
           width: 1200,
           height: 630,
-          alt: "Pascal Byabasaija, Backend Engineer",
+          alt: "Pascal Byabasaija, Backend Engineer · Python & AI",
         },
       ],
     },
     manifest: "/manifest.json",
     twitter: {
       card: "summary_large_image",
-      title: "Pascal Byabasaija - Backend Engineer",
+      title: "Pascal Byabasaija - Backend Engineer · Python & AI",
       description:
         "I'm Pascal Byabasaija, a backend engineer with 5+ years in Python, focused on fintech and payment integrations, and building AI systems in open source.",
       images: ["https://byabasaija.vercel.app/og"],
@@ -332,7 +334,7 @@ in open source. Creator of **ChatAPI**, **LexAI** and **indoc**.
         name: "Ndejje University",
       },
     ],
-    jobTitle: "Backend Engineer",
+    jobTitle: "Backend Engineer · Python & AI",
     skills: "Python, Go, Django, FastAPI, Flask, Celery, PostgreSQL, Redis, REST APIs, Webhooks, Payment Integrations, Reconciliation, Docker, GitHub Actions, AWS",
     image: "https://byabasaija.vercel.app/images/profile.jpeg",
     url: "https://byabasaija.vercel.app/",
