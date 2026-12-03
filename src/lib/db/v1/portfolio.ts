@@ -13,6 +13,8 @@ type Metadata = {
   startDate?: string;
   endDate?: string;
   order?: string;
+  /** GitHub "owner/name", for the code link and star count. */
+  repo?: string;
 };
 
 export const getPortfolioPosts = async () => {

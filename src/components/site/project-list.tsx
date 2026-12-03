@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ProgressBarLink } from "@/components/progress-bar";
 import type { getPortfolioPosts } from "@/lib/db/v1/portfolio";
 import { yearRange } from "@/lib/dates";
+import { STAR_THRESHOLD, getStars } from "@/lib/github";
 
 type Project = Awaited<ReturnType<typeof getPortfolioPosts>>[number];
 
@@ -14,14 +15,20 @@ export const projectMeta = (project: Project) =>
 /**
  * Numbered project cards: the number rises out of a mask, the card wipes open,
  * and on hover it glides right while the arrow passes through its circle.
+ * The whole card opens the write-up; a separate link goes to the code, with
+ * the star count once a repo has at least STAR_THRESHOLD stars.
  */
-export default function ProjectList({
+export default async function ProjectList({
   projects,
   onPanel = false,
 }: {
   projects: Project[];
   onPanel?: boolean;
 }) {
+  const stars = await Promise.all(
+    projects.map((p) => (p.metadata.repo ? getStars(p.metadata.repo) : null)),
+  );
+
   return (
     <ol className={`rows${onPanel ? " on-panel" : ""}`}>
       {projects.map((project, index) => (
@@ -33,7 +40,7 @@ export default function ProjectList({
           <span className="row-num" aria-hidden="true">
             <span>{String(index + 1).padStart(2, "0")}</span>
           </span>
-          <ProgressBarLink href={`/portfolio/${project.slug}`} className="row">
+          <div className="row">
             <span className="thumb">
               <Image
                 src={project.metadata.banner}
@@ -43,13 +50,36 @@ export default function ProjectList({
               />
             </span>
             <span className="row-text">
-              <span className="row-title">{project.metadata.title}</span>
-              <span className="row-sub">{projectMeta(project)}</span>
+              <ProgressBarLink
+                href={`/portfolio/${project.slug}`}
+                className="row-title row-link"
+              >
+                {project.metadata.title}
+              </ProgressBarLink>
+              <span className="row-sub">
+                {projectMeta(project)}
+                {project.metadata.repo && (
+                  <>
+                    {" · "}
+                    <a
+                      className="row-gh"
+                      href={`https://github.com/${project.metadata.repo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {(stars[index] ?? 0) >= STAR_THRESHOLD
+                        ? `★ ${stars[index]!.toLocaleString("en")} on GitHub`
+                        : "GitHub"}{" "}
+                      <span aria-hidden="true">&#8599;</span>
+                    </a>
+                  </>
+                )}
+              </span>
             </span>
             <span className="row-arrow" aria-hidden="true">
               <span>&rarr;</span>
             </span>
-          </ProgressBarLink>
+          </div>
         </li>
       ))}
     </ol>
