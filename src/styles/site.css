@@ -374,3 +374,11 @@ html:not(.js) .shutter { display: none; }
 .stack-list dt { font-family: var(--mono); color: var(--soft); font-size: clamp(15px, 1.05vw, 17px); }
 .stack-list dd { margin: 0; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -.03em; line-height: 1.2; }
 @media (max-width: 760px) { .stack-list > div { grid-template-columns: 1fr; } }
+
+/* ---------- project rows: whole card opens the write-up; GitHub link sits on top ---------- */
+.row { position: relative; }
+.row-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.row-link:focus-visible { outline: none; }
+.row-link:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 18px; }
+.row-gh { position: relative; z-index: 1; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.row-gh:hover { text-decoration-color: var(--ink); }
