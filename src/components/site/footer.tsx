@@ -50,7 +50,10 @@ export default async function Footer() {
           </div>
           <Column
             title="Pages"
-            links={navigationLinks.map((l) => ({ label: l.label, href: l.path }))}
+            links={[
+              ...navigationLinks.map((l) => ({ label: l.label, href: l.path })),
+              { label: "Now", href: "/now" },
+            ]}
           />
           <Column
             title="Projects"

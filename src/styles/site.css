@@ -382,3 +382,16 @@ html:not(.js) .shutter { display: none; }
 .row-link:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 18px; }
 .row-gh { position: relative; z-index: 1; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .2s; }
 .row-gh:hover { text-decoration-color: var(--ink); }
+
+/* ---------- WORK: contributions to other projects ---------- */
+.contrib-list { list-style: none; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.contrib-list > li { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.contrib-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.contrib-name { font-weight: 700; text-transform: uppercase; letter-spacing: -.035em; line-height: .92; font-size: clamp(28px, 3vw, 48px); }
+.contrib-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.contrib-desc { margin: 12px 0 0; max-width: 60ch; color: var(--soft); font-size: 17px; }
+.contrib-prs { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 16px; }
+.contrib-prs a { font-weight: 600; font-size: clamp(19px, 1.6vw, 24px); letter-spacing: -.02em; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.contrib-prs a:hover { text-decoration-color: var(--ink); }
+.contrib-prs .mono { color: var(--soft); margin-right: 4px; }
+.contrib-prs p { margin: 6px 0 0; max-width: 64ch; color: var(--soft); font-size: 16px; }

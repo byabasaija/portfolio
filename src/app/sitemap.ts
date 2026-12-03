@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let portfolios = await getPortfolioPosts();
   let portfolioMaps = mapPostsToSitemap(portfolios, "portfolio");
 
-  let routes = ["", "/about", "/portfolio", "/post", "/resume", "/contact"].map(
+  let routes = ["", "/about", "/portfolio", "/post", "/resume", "/contact", "/now"].map(
     (route) => ({
       url: `${siteURL}${route}`,
       lastModified: new Date().toISOString().split("T")[0],
