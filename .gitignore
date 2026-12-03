@@ -19,3 +19,4 @@ yarn.lock
 .qodo
 .next
 .cache
+tsconfig.tsbuildinfo
