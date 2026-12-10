@@ -1,0 +1,17 @@
+{
+  "framework": "astro",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/cv", "destination": "/cv.pdf", "permanent": true },
+    { "source": "/resume", "destination": "/cv.pdf", "permanent": true },
+    { "source": "/post/i-built-6-ml-models-to-predict-uganda-maize-prices", "destination": "/notes/maize-price-models/", "permanent": true },
+    { "source": "/post/building-an-ai-chat-widget-with-chatapi-and-rag", "destination": "/notes/chatapi-bot-webhook/", "permanent": true },
+    { "source": "/portfolio/chatapi", "destination": "/projects/chatapi/", "permanent": true },
+    { "source": "/portfolio/indoc", "destination": "/projects/indoc/", "permanent": true },
+    { "source": "/portfolio/:path*", "destination": "/", "permanent": true },
+    { "source": "/post/:path*", "destination": "/", "permanent": true },
+    { "source": "/(about|contact|now|post|portfolio)", "destination": "/", "permanent": true }
+  ]
+}

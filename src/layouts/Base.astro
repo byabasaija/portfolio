@@ -1,0 +1,127 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --fg: #1a1a1a;
+    --muted: #5c5c5c;
+    --bg: #fff;
+    --rule: #e5e5e5;
+    --link: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6e6e6;
+      --muted: #a0a0a0;
+      --bg: #111;
+      --rule: #2a2a2a;
+      --link: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+  .name { text-transform: uppercase; letter-spacing: 0.04em; }
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 3.5rem 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.05rem; margin: 0; }
+  p { margin: 0.5rem 0; }
+  ul { margin: 0.5rem 0; padding-left: 1.2rem; }
+  li { margin: 0.25rem 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  code {
+    font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  /* Projects list on the home page: name and language, one line of summary */
+  .list { list-style: none; padding: 0; }
+  .list li { margin: 1rem 0; }
+  .list p { margin: 0.1rem 0 0; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; list-style: none; }
+  .links li { margin: 0; }
+
+  /* Notes list on the home page */
+  .notes { list-style: none; padding: 0; }
+  .notes li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    margin: 0.6rem 0;
+  }
+  .notes .small { white-space: nowrap; }
+
+  /* A single note */
+  .note h1 { margin-top: 2rem; }
+  .note h2 {
+    font-size: 1.15rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--fg);
+    border: 0;
+    padding: 0;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .note p, .note li { margin: 0.9rem 0; }
+  .note pre {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .note table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  .note th, .note td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  .note blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+</style>

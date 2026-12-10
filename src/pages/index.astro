@@ -1,0 +1,89 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/Byabasaija" },
+  { label: "Email", href: "mailto:basaijapascal9@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pascal-byabasaija/" },
+  { label: "CV (PDF)", href: "/cv.pdf" },
+];
+
+// Merged pull requests only. Add new ones as they are merged.
+const contributions = [
+  { repo: "MUKE-coder/grit", pr: 310, what: "Per-resource data retention" },
+  { repo: "MUKE-coder/grit", pr: 312, what: "Retention in the admin and grit doctor" },
+];
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const notes = (await getCollection("notes")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+---
+
+<Base
+  title="Pascal Byabasaija · Backend & AI Engineer"
+  description="Backend and AI engineer. Payment and fintech systems, AI services and infrastructure."
+>
+  <header>
+    <h1 class="name">Pascal Byabasaija</h1>
+    <p class="muted">Backend & AI Engineer</p>
+    <p>
+      I build payment and fintech systems, AI services and infrastructure.
+    </p>
+    <ul class="links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </header>
+
+  <section>
+    <h2>Open source</h2>
+    <ul class="list">
+      {
+        contributions.map((c) => (
+          <li class="row">
+            <a href={`https://github.com/${c.repo}/pull/${c.pr}`}>{c.what}</a>
+            <span class="muted small">{c.repo.split("/")[1]} #{c.pr}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <ul class="list">
+      {
+        projects.map((p) => (
+          <li>
+            <div class="row">
+              <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+              <span class="muted small">{p.data.lang}</span>
+            </div>
+            <p class="muted">{p.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Notes</h2>
+    <ul class="notes">
+      {
+        notes.map((n) => (
+          <li>
+            <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+            <span class="muted small">{fmt(n.data.date)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
