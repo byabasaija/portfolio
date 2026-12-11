@@ -9,11 +9,20 @@ const links = [
   { label: "CV (PDF)", href: "/cv.pdf" },
 ];
 
-// Merged pull requests only. Add new ones as they are merged.
+// One entry per repo. Bump `merged` when a PR is merged there.
 const contributions = [
-  { repo: "MUKE-coder/grit", pr: 310, what: "Per-resource data retention" },
-  { repo: "MUKE-coder/grit", pr: 312, what: "Retention in the admin and grit doctor" },
+  {
+    repo: "MUKE-coder/grit",
+    merged: 3,
+    what: "Per-resource data retention, and fixes to the canary checks",
+  },
 ];
+
+const prSearch = (repos: string[]) =>
+  "https://github.com/pulls?q=" +
+  encodeURIComponent(
+    `is:pr is:merged author:byabasaija ${repos.map((r) => `repo:${r}`).join(" ")}`,
+  );
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -47,13 +56,21 @@ const fmt = (d: Date) =>
     <ul class="list">
       {
         contributions.map((c) => (
-          <li class="row">
-            <a href={`https://github.com/${c.repo}/pull/${c.pr}`}>{c.what}</a>
-            <span class="muted small">{c.repo.split("/")[1]} #{c.pr}</span>
+          <li>
+            <div class="row">
+              <a href={`https://github.com/${c.repo}`}>{c.repo.split("/")[1]}</a>
+              <a class="small" href={prSearch([c.repo])}>
+                {c.merged} merged PR{c.merged === 1 ? "" : "s"}
+              </a>
+            </div>
+            <p class="muted">{c.what}</p>
           </li>
         ))
       }
     </ul>
+    <p class="small">
+      <a href={prSearch(contributions.map((c) => c.repo))}>All merged pull requests →</a>
+    </p>
   </section>
 
   <section>
