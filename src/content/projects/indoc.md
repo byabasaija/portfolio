@@ -5,6 +5,7 @@ lang: Go
 order: 1
 repo: https://github.com/byabasaija/indoc
 docs: https://byabasaija.github.io/indoc/
+archived: true
 ---
 
 Docs rot quietly. A function gains a parameter, and the guide that explains it keeps describing the old one until a user hits it. indoc ties every Markdown page to the code it describes, and fails the pull request when the two drift apart.
