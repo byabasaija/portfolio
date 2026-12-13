@@ -2,9 +2,10 @@
 title: ChatAPI
 summary: A self-hosted messaging server for apps where an AI model takes part in the conversation.
 lang: Go
-order: 1
+order: 2
 repo: https://github.com/byabasaija/chatapi
 docs: https://docs.chatapi.cloud/
+archived: true
 ---
 
 ChatAPI handles the plumbing of chat: real-time delivery, history, presence and typing indicators. When someone messages a room with a bot in it, ChatAPI asks your backend for the prompt, calls the model and streams the reply back token by token.

@@ -81,7 +81,7 @@ const fmt = (d: Date) =>
           <li>
             <div class="row">
               <a href={`/projects/${p.id}/`}>{p.data.title}</a>
-              <span class="muted small">{p.data.lang}</span>
+              <span class="muted small">{p.data.lang}{p.data.archived && " · Archived"}</span>
             </div>
             <p class="muted">{p.data.summary}</p>
           </li>

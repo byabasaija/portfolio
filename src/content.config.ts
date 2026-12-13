@@ -22,6 +22,7 @@ const projects = defineCollection({
     order: z.number(),
     repo: z.string().url(),
     docs: z.string().url().optional(),
+    archived: z.boolean().default(false),
   }),
 });
 

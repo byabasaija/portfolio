@@ -9,14 +9,14 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, lang, repo, docs } = project.data;
+const { title, summary, lang, repo, docs, archived } = project.data;
 ---
 
 <Base title={`${title} · Pascal Byabasaija`} description={summary}>
   <p class="small"><a href="/">← Pascal Byabasaija</a></p>
   <article class="note">
     <h1>{title}</h1>
-    <p class="muted small">{lang}</p>
+    <p class="muted small">{lang}{archived && " · Archived: complete and no longer maintained"}</p>
     <p>{summary}</p>
     <ul class="links small">
       <li><a href={repo}>Source</a></li>

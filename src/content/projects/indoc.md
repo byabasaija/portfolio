@@ -2,7 +2,7 @@
 title: indoc
 summary: Documentation that fails CI when it stops matching the code.
 lang: Go
-order: 2
+order: 1
 repo: https://github.com/byabasaija/indoc
 docs: https://byabasaija.github.io/indoc/
 ---
